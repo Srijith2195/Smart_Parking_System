@@ -1,0 +1,50 @@
+License Plate Detection Results
+Video: demo2.mp4
+Detection Time: 2025-09-24 12:10:53
+Total Plates Found: 3
+
+==================================================
+ 1. TN03H2784    | Confidence: 0.768 | Frame: 95     | Time: 3.2s
+ 2. TNQ3H278Z    | Confidence: 0.760 | Frame: 1      | Time: 0.0s
+ 3. TNO3H2784    | Confidence: 0.758 | Frame: 76     | Time: 2.5s
+
+==================================================
+Raw data (JSON format):
+[
+  {
+    "text": "TN03H2784",
+    "confidence": 0.7681862711906433,
+    "frame": 95,
+    "timestamp": 3.1666666666666665,
+    "bbox": [
+      111,
+      309,
+      201,
+      336
+    ]
+  },
+  {
+    "text": "TNQ3H278Z",
+    "confidence": 0.7603986859321594,
+    "frame": 1,
+    "timestamp": 0.03333333333333333,
+    "bbox": [
+      161,
+      348,
+      231,
+      375
+    ]
+  },
+  {
+    "text": "TNO3H2784",
+    "confidence": 0.7583819031715393,
+    "frame": 76,
+    "timestamp": 2.533333333333333,
+    "bbox": [
+      110,
+      309,
+      201,
+      337
+    ]
+  }
+]

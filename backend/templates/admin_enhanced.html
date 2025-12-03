@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - Smart Parking System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --secondary: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-600: #475569;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--primary) 0%, #6366f1 50%, #8b5cf6 100%);
+      min-height: 100vh;
+      color: var(--dark);
+    }
+    
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    
+    /* Enhanced Header */
+    .header { 
+      text-align: center; 
+      margin-bottom: 40px; 
+      padding: 50px 30px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), #6366f1, var(--secondary));
+    }
+    
+    .header h1 { 
+      font-size: 3rem; 
+      font-weight: 800;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .header p { 
+      color: var(--gray-600); 
+      font-size: 1.2rem; 
+      margin-bottom: 30px;
+    }
+    
+    /* Home Link */
+    .home-link { 
+      position: absolute; 
+      top: 20px; 
+      right: 20px; 
+      background: linear-gradient(135deg, var(--secondary), #059669);
+      color: white;
+      padding: 12px 20px; 
+      border-radius: 50px; 
+      text-decoration: none; 
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      z-index: 100;
+    }
+    
+    .home-link:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Dashboard */
+    .dashboard { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+      gap: 25px; 
+      margin-bottom: 40px; 
+    }
+    
+    .stats-card { 
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 30px; 
+      border-radius: 20px; 
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stats-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+    
+    .stats-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stats-card h3 { 
+      color: var(--dark); 
+      margin-bottom: 25px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .stats-card h3 i {
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+    
+    .stat { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+      margin: 18px 0; 
+      padding: 15px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .stat:last-child {
+      border-bottom: none;
+    }
+    
+    .stat-value { 
+      font-weight: 700; 
+      font-size: 1.3rem; 
+      color: var(--primary);
+    }
+    
+    /* System Status Indicators */
+    .status-online { color: var(--secondary) !important; }
+    .status-offline { color: var(--danger) !important; }
+    .status-warning { color: var(--warning) !important; }
+    
+    /* Main Content */
+    .main-content { 
+      display: grid; 
+      grid-template-columns: 1fr 1.2fr; 
+      gap: 30px; 
+    }
+    
+    .section { 
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 35px; 
+      border-radius: 20px; 
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), #6366f1);
+    }
+    
+    .section:hover {
+      transform: translateY(-2px);
+    }
+    
+    .section h3 { 
+      color: var(--dark); 
+      margin-bottom: 25px; 
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--gray-200);
+    }
+    
+    .section h3 i {
+      color: var(--primary);
+      font-size: 1.4rem;
+    }
+    
+    /* Forms */
+    .form-group { margin: 25px 0; }
+    
+    .form-group label { 
+      display: block; 
+      margin-bottom: 10px; 
+      color: var(--dark); 
+      font-weight: 600; 
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .form-group input, .form-group select { 
+      width: 100%; 
+      padding: 16px 20px; 
+      border: 2px solid var(--gray-200); 
+      border-radius: 12px; 
+      font-size: 15px; 
+      transition: all 0.3s ease;
+      background: white;
+    }
+    
+    .form-group input:focus, .form-group select:focus { 
+      outline: none; 
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      transform: translateY(-1px);
+    }
+    
+    .btn { 
+      background: linear-gradient(135deg, var(--primary), #6366f1); 
+      color: white; 
+      border: none; 
+      padding: 16px 30px; 
+      border-radius: 12px; 
+      cursor: pointer; 
+      font-size: 15px; 
+      font-weight: 600; 
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .btn:hover::before {
+      left: 100%;
+    }
+    
+    .btn:hover { 
+      transform: translateY(-2px); 
+    }
+    
+    .btn-danger { 
+      background: linear-gradient(135deg, var(--danger), #dc2626); 
+    }
+    
+    .btn.loading {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+    
+    .btn.loading::after {
+      content: '';
+      width: 18px;
+      height: 18px;
+      border: 2px solid transparent;
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 8px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Slots Display */
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    
+    .refresh-btn {
+      background: var(--gray-100);
+      border: none;
+      border-radius: 8px;
+      padding: 10px 15px;
+      cursor: pointer;
+      color: var(--gray-600);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    
+    .refresh-btn:hover {
+      background: var(--gray-200);
+      color: var(--dark);
+      transform: translateY(-1px);
+    }
+    
+    .slots-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); 
+      gap: 12px; 
+      margin-top: 20px; 
+    }
+    
+    .slot { 
+      padding: 15px 8px; 
+      text-align: center; 
+      border-radius: 10px; 
+      font-weight: 700; 
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      border: 2px solid;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .slot::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+    
+    .slot:hover::before {
+      left: 100%;
+    }
+    
+    .slot.available { 
+      background: linear-gradient(135deg, var(--secondary), #059669);
+      color: white; 
+      border-color: var(--secondary);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    
+    .slot.occupied { 
+      background: linear-gradient(135deg, var(--danger), #dc2626);
+      color: white; 
+      border-color: var(--danger);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+    
+    .slot:hover {
+      transform: translateY(-2px) scale(1.05);
+    }
+    
+    .slot-type-title {
+      margin: 25px 0 15px 0;
+      font-weight: 700;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+    }
+    
+    .slot-type-title i {
+      color: var(--primary);
+      font-size: 1.3rem;
+    }
+    
+    /* Activity Feed */
+    .activity-feed {
+      background: var(--gray-100);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+    
+    .activity-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: white;
+    }
+    
+    .activity-icon.entry {
+      background: var(--secondary);
+    }
+    
+    .activity-icon.exit {
+      background: var(--danger);
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .main-content { 
+        grid-template-columns: 1fr; 
+      }
+      
+      .dashboard {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .container { 
+        padding: 15px; 
+      }
+      
+      .header h1 { 
+        font-size: 2.2rem; 
+      }
+      
+      .home-link {
+        position: relative;
+        top: auto;
+        right: auto;
+        display: inline-flex;
+        margin: 15px auto 0;
+        width: auto;
+      }
+      
+      .dashboard { 
+        grid-template-columns: 1fr; 
+      }
+      
+      .section {
+        padding: 25px 20px;
+      }
+      
+      .slots-grid {
+        grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+        gap: 8px;
+      }
+    }
+    
+    /* Pulse animation for live updates */
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Home Link -->
+  <a href="/" class="home-link">
+    <i class="fas fa-home"></i> <b>Home</b>
+  </a>
+  
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-shield-alt"></i> Admin Control Panel</h1>
+      <p>Monitor, manage, and control your smart parking system</p>
+    </div>
+
+    <!-- Dashboard Stats -->
+    <div class="dashboard">
+      <div class="stats-card">
+        <h3><i class="fas fa-chart-pie"></i> Parking Overview</h3>
+        <div class="stat">
+          <span>Car Slots:</span>
+          <span class="stat-value" id="cars-available">-/-</span>
+        </div>
+        <div class="stat">
+          <span>Bike Slots:</span>
+          <span class="stat-value" id="bikes-available">-/-</span>
+        </div>
+        <div class="stat">
+          <span>Active Vehicles:</span>
+          <span class="stat-value" id="vehicles-in">-</span>
+        </div>
+        <div class="stat">
+          <span>Revenue Today:</span>
+          <span class="stat-value" style="color: var(--secondary);">₹2,580</span>
+        </div>
+      </div>
+      
+      <div class="stats-card">
+        <h3><i class="fas fa-rupee-sign"></i> Pricing & Revenue</h3>
+        <div class="stat">
+          <span>Car Rate:</span>
+          <span class="stat-value">₹30/hr</span>
+        </div>
+        <div class="stat">
+          <span>Bike Rate:</span>
+          <span class="stat-value">₹15/hr</span>
+        </div>
+        <div class="stat">
+          <span>Monthly Revenue:</span>
+          <span class="stat-value" style="color: var(--secondary);">₹45,670</span>
+        </div>
+        <div class="stat">
+          <span>Total Bookings:</span>
+          <span class="stat-value">1,247</span>
+        </div>
+      </div>
+      
+      <div class="stats-card">
+        <h3><i class="fas fa-server"></i> System Health</h3>
+        <div class="stat">
+          <span>Database:</span>
+          <span class="stat-value status-online">
+            <i class="fas fa-circle pulse"></i> Connected
+          </span>
+        </div>
+        <div class="stat">
+          <span>Detection AI:</span>
+          <span class="stat-value status-online">
+            <i class="fas fa-circle pulse"></i> Active
+          </span>
+        </div>
+        <div class="stat">
+          <span>Camera Feed:</span>
+          <span class="stat-value status-online">
+            <i class="fas fa-circle pulse"></i> Live
+          </span>
+        </div>
+        <div class="stat">
+          <span>Last Update:</span>
+          <span class="stat-value" id="last-update">Live</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <!-- Left Column - Controls -->
+      <div>
+        <!-- Manual Vehicle Entry -->
+        <div class="section">
+          <h3><i class="fas fa-car-side"></i> Manual Vehicle Entry</h3>
+          <form action="/entry" method="post" enctype="multipart/form-data" id="entry-form">
+            <div class="form-group">
+              <label for="entry_image"><i class="fas fa-upload"></i> Upload Vehicle Image:</label>
+              <input type="file" id="entry_image" name="image" accept="image/*,video/*" required>
+            </div>
+            <div class="form-group">
+              <label for="vehicle_type"><i class="fas fa-car"></i> Vehicle Type:</label>
+              <select id="vehicle_type" name="vehicle_type">
+                <option value="car">🚗 Car</option>
+                <option value="bike">🏍️ Bike</option>
+              </select>
+            </div>
+            <button type="submit" class="btn">
+              <i class="fas fa-sign-in-alt"></i> Register Entry
+            </button>
+          </form>
+        </div>
+
+        <!-- Manual Vehicle Exit -->
+        <div class="section">
+          <h3><i class="fas fa-sign-out-alt"></i> Manual Vehicle Exit</h3>
+          <form action="/exit" method="post" enctype="multipart/form-data" id="exit-form">
+            <div class="form-group">
+              <label for="exit_image"><i class="fas fa-upload"></i> Upload Vehicle Image:</label>
+              <input type="file" id="exit_image" name="image" accept="image/*,video/*" required>
+            </div>
+            <button type="submit" class="btn btn-danger">
+              <i class="fas fa-sign-out-alt"></i> Register Exit & Generate Bill
+            </button>
+          </form>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section">
+          <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+          <div style="display: grid; gap: 15px;">
+            <a href="/video_detection" class="btn" style="text-decoration: none;">
+              <i class="fas fa-video"></i> Live Video Detection
+            </a>
+            <button class="btn" onclick="generateReport()" style="background: linear-gradient(135deg, var(--warning), #d97706);">
+              <i class="fas fa-file-alt"></i> Generate Report
+            </button>
+            <button class="btn" onclick="clearHistory()" style="background: linear-gradient(135deg, var(--gray-600), #4b5563);">
+              <i class="fas fa-trash-alt"></i> Clear History
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column - Monitoring -->
+      <div>
+        <!-- Live Slot Status -->
+        <div class="section">
+          <div class="section-title">
+            <h3><i class="fas fa-th-large"></i> Live Slot Monitor</h3>
+            <button class="refresh-btn" onclick="updateSlots()">
+              <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+          </div>
+          <div id="slots-container">
+            <div style="text-align: center; padding: 40px; color: var(--gray-600);">
+              <i class="fas fa-spinner fa-spin fa-2x"></i>
+              <p style="margin-top: 15px;">Loading slot status...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="section">
+          <h3><i class="fas fa-history"></i> Recent Activity</h3>
+          <div class="activity-feed" id="activity-feed">
+            <div class="activity-item">
+              <div class="activity-icon entry">
+                <i class="fas fa-sign-in-alt"></i>
+              </div>
+              <div>
+                <strong>Vehicle Entry</strong><br>
+                <small style="color: var(--gray-600);">TN37CW1234 parked in C-001 • 2 min ago</small>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon exit">
+                <i class="fas fa-sign-out-alt"></i>
+              </div>
+              <div>
+                <strong>Vehicle Exit</strong><br>
+                <small style="color: var(--gray-600);">KA05MN5678 exited from B-015 • 5 min ago</small>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon entry">
+                <i class="fas fa-sign-in-alt"></i>
+              </div>
+              <div>
+                <strong>Vehicle Entry</strong><br>
+                <small style="color: var(--gray-600);">MH12AB9876 parked in C-003 • 8 min ago</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Auto-refresh slot status
+    function updateSlots() {
+      const refreshBtn = document.querySelector('.refresh-btn i');
+      refreshBtn.classList.add('fa-spin');
+      
+      fetch('/api/live_slots')
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'success' && data.slots) {
+            const container = document.getElementById('slots-container');
+            container.innerHTML = '';
+            
+            const carSlots = data.slots.filter(slot => slot.slot_type === 'CAR');
+            const bikeSlots = data.slots.filter(slot => slot.slot_type === 'BIKE');
+            
+            if (carSlots.length > 0) {
+              const carSection = document.createElement('div');
+              carSection.innerHTML = '<div class="slot-type-title"><i class="fas fa-car"></i> Car Parking Slots</div>';
+              
+              const carContainer = document.createElement('div');
+              carContainer.className = 'slots-grid';
+              carSlots.forEach(slot => {
+                const slotEl = document.createElement('div');
+                slotEl.className = `slot ${slot.is_available ? 'available' : 'occupied'}`;
+                slotEl.textContent = slot.slot_number;
+                slotEl.title = slot.is_available ? 'Available for parking' : `Occupied by ${slot.current_vehicle || 'Unknown vehicle'}`;
+                carContainer.appendChild(slotEl);
+              });
+              carSection.appendChild(carContainer);
+              container.appendChild(carSection);
+            }
+            
+            if (bikeSlots.length > 0) {
+              const bikeSection = document.createElement('div');
+              bikeSection.innerHTML = '<div class="slot-type-title"><i class="fas fa-motorcycle"></i> Bike Parking Slots</div>';
+              
+              const bikeContainer = document.createElement('div');
+              bikeContainer.className = 'slots-grid';
+              bikeSlots.forEach(slot => {
+                const slotEl = document.createElement('div');
+                slotEl.className = `slot ${slot.is_available ? 'available' : 'occupied'}`;
+                slotEl.textContent = slot.slot_number;
+                slotEl.title = slot.is_available ? 'Available for parking' : `Occupied by ${slot.current_vehicle || 'Unknown vehicle'}`;
+                bikeContainer.appendChild(slotEl);
+              });
+              bikeSection.appendChild(bikeContainer);
+              container.appendChild(bikeSection);
+            }
+            
+            // Update stats
+            const availableCars = carSlots.filter(s => s.is_available).length;
+            const availableBikes = bikeSlots.filter(s => s.is_available).length;
+            
+            document.getElementById('cars-available').textContent = `${availableCars}/${carSlots.length}`;
+            document.getElementById('bikes-available').textContent = `${availableBikes}/${bikeSlots.length}`;
+            
+            const totalOccupied = [...carSlots, ...bikeSlots].filter(s => !s.is_available).length;
+            document.getElementById('vehicles-in').textContent = totalOccupied;
+            
+            document.getElementById('last-update').textContent = new Date().toLocaleTimeString();
+          } else {
+            document.getElementById('slots-container').innerHTML = 
+              '<div style="text-align: center; padding: 40px; color: var(--danger);"><i class="fas fa-exclamation-circle fa-2x"></i><p style="margin-top: 15px;">No slot data available</p></div>';
+          }
+        })
+        .catch(error => {
+          console.error('Error fetching slots:', error);
+          document.getElementById('slots-container').innerHTML = 
+            '<div style="text-align: center; padding: 40px; color: var(--danger);"><i class="fas fa-exclamation-triangle fa-2x"></i><p style="margin-top: 15px;">Error loading slot status</p></div>';
+        })
+        .finally(() => {
+          refreshBtn.classList.remove('fa-spin');
+        });
+    }
+    
+    // Form loading states
+    function setupFormLoading() {
+      const forms = document.querySelectorAll('form');
+      forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+          const fileInput = form.querySelector('input[type="file"]');
+          if (fileInput && !fileInput.files.length) {
+            e.preventDefault();
+            alert('Please select a file to upload.');
+            return false;
+          }
+          
+          const submitBtn = form.querySelector('.btn');
+          if (submitBtn) {
+            submitBtn.classList.add('loading');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            
+            // Reset after 30 seconds if still loading
+            setTimeout(() => {
+              if (submitBtn.classList.contains('loading')) {
+                submitBtn.classList.remove('loading');
+                submitBtn.innerHTML = originalText;
+              }
+            }, 30000);
+          }
+        });
+      });
+    }
+    
+    // Quick Actions
+    function generateReport() {
+      alert('📊 Generating comprehensive parking report...\n\nThis feature will export detailed analytics including:\n• Vehicle entry/exit logs\n• Revenue summaries\n• Slot utilization statistics\n• Peak hour analysis');
+    }
+    
+    function clearHistory() {
+      if (confirm('⚠️ Are you sure you want to clear all parking history?\n\nThis action cannot be undone.')) {
+        alert('🗑️ History cleared successfully!');
+      }
+    }
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+      setupFormLoading();
+      updateSlots();
+    });
+    
+    // Auto-refresh every 5 seconds
+    setInterval(updateSlots, 5000);
+    
+    // Update time every second
+    setInterval(() => {
+      document.getElementById('last-update').textContent = new Date().toLocaleTimeString();
+    }, 1000);
+  </script>
+</body>
+</html>

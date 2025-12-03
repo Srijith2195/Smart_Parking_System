@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Detection Result</title>
+</head>
+<body>
+  <h2>Detection Result</h2>
+
+  {% if error %}
+    <p style="color: red;">{{ error }}</p>
+  {% else %}
+    <p><strong>Plate Number:</strong> {{ plate_number }}</p>
+    <p><strong>Access:</strong> {{ access }}</p>
+  {% endif %}
+
+  <a href="/">Go Back</a>
+</body>
+</html>

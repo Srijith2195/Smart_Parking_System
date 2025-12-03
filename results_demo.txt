@@ -1,0 +1,479 @@
+License Plate Detection Results
+Video: demo.mp4
+Detection Time: 2025-09-24 12:05:26
+Total Plates Found: 36
+
+==================================================
+ 1. TN37CWT43    | Confidence: 0.744 | Frame: 113    | Time: 3.8s
+ 2. CCLM3ZCNL    | Confidence: 0.741 | Frame: 101    | Time: 3.4s
+ 3. CCVLMDLCN1   | Confidence: 0.734 | Frame: 109    | Time: 3.6s
+ 4. TH37CN1433   | Confidence: 0.733 | Frame: 100    | Time: 3.3s
+ 5. RN37CW14I3   | Confidence: 0.731 | Frame: 112    | Time: 3.7s
+ 6. CCV1MOZCNL   | Confidence: 0.731 | Frame: 110    | Time: 3.7s
+ 7. CCVLMO4CNL   | Confidence: 0.730 | Frame: 111    | Time: 3.7s
+ 8. 7IMQENL      | Confidence: 0.728 | Frame: 91     | Time: 3.0s
+ 9. ITN37OWUI    | Confidence: 0.726 | Frame: 60     | Time: 2.0s
+10. TN37CW14J3   | Confidence: 0.725 | Frame: 108    | Time: 3.6s
+11. TN37CW1433   | Confidence: 0.724 | Frame: 106    | Time: 3.5s
+12. TN37CW14I3   | Confidence: 0.723 | Frame: 102    | Time: 3.4s
+13. ECLM34CNL    | Confidence: 0.719 | Frame: 107    | Time: 3.6s
+14. TH37CW1433   | Confidence: 0.717 | Frame: 88     | Time: 2.9s
+15. CCBINO4CHU   | Confidence: 0.716 | Frame: 90     | Time: 3.0s
+16. TN37CW1453   | Confidence: 0.712 | Frame: 117    | Time: 3.9s
+17. CCVLMIZCN1   | Confidence: 0.709 | Frame: 116    | Time: 3.9s
+18. TN57CW1433   | Confidence: 0.703 | Frame: 123    | Time: 4.1s
+19. TH37C1433    | Confidence: 0.685 | Frame: 75     | Time: 2.5s
+20. TN37CW4      | Confidence: 0.684 | Frame: 128    | Time: 4.3s
+21. CCPLM3CNL    | Confidence: 0.672 | Frame: 120    | Time: 4.0s
+22. EEP1MD4CNL   | Confidence: 0.667 | Frame: 121    | Time: 4.0s
+23. TH37CH1433   | Confidence: 0.665 | Frame: 51     | Time: 1.7s
+24. TN37CW1DS7   | Confidence: 0.664 | Frame: 126    | Time: 4.2s
+25. TANCW1N      | Confidence: 0.663 | Frame: 50     | Time: 1.7s
+26. TN37CWI433   | Confidence: 0.663 | Frame: 125    | Time: 4.2s
+27. TN37GWH33    | Confidence: 0.653 | Frame: 124    | Time: 4.1s
+28. TN37CW433    | Confidence: 0.633 | Frame: 129    | Time: 4.3s
+29. TN97C143     | Confidence: 0.613 | Frame: 130    | Time: 4.3s
+30. TN57CR43     | Confidence: 0.607 | Frame: 133    | Time: 4.4s
+31. TN37CY139    | Confidence: 0.595 | Frame: 131    | Time: 4.4s
+32. TN37CW1J     | Confidence: 0.582 | Frame: 132    | Time: 4.4s
+33. T143         | Confidence: 0.539 | Frame: 13     | Time: 0.4s
+34. ITN3CX143    | Confidence: 0.531 | Frame: 36     | Time: 1.2s
+35. TXCXU3       | Confidence: 0.518 | Frame: 12     | Time: 0.4s
+36. THCX1AN      | Confidence: 0.376 | Frame: 6      | Time: 0.2s
+
+==================================================
+Raw data (JSON format):
+[
+  {
+    "text": "TN37CWT43",
+    "confidence": 0.7437717318534851,
+    "frame": 113,
+    "timestamp": 3.7666666666666666,
+    "bbox": [
+      190,
+      401,
+      330,
+      464
+    ]
+  },
+  {
+    "text": "CCLM3ZCNL",
+    "confidence": 0.7406437993049622,
+    "frame": 101,
+    "timestamp": 3.3666666666666667,
+    "bbox": [
+      121,
+      394,
+      257,
+      451
+    ]
+  },
+  {
+    "text": "CCVLMDLCN1",
+    "confidence": 0.734070360660553,
+    "frame": 109,
+    "timestamp": 3.6333333333333333,
+    "bbox": [
+      164,
+      399,
+      303,
+      464
+    ]
+  },
+  {
+    "text": "TH37CN1433",
+    "confidence": 0.7334103584289551,
+    "frame": 100,
+    "timestamp": 3.3333333333333335,
+    "bbox": [
+      113,
+      392,
+      248,
+      452
+    ]
+  },
+  {
+    "text": "RN37CW14I3",
+    "confidence": 0.7311966419219971,
+    "frame": 112,
+    "timestamp": 3.7333333333333334,
+    "bbox": [
+      185,
+      400,
+      324,
+      464
+    ]
+  },
+  {
+    "text": "CCV1MOZCNL",
+    "confidence": 0.7308867573738098,
+    "frame": 110,
+    "timestamp": 3.6666666666666665,
+    "bbox": [
+      170,
+      400,
+      309,
+      463
+    ]
+  },
+  {
+    "text": "CCVLMO4CNL",
+    "confidence": 0.7303833961486816,
+    "frame": 111,
+    "timestamp": 3.7,
+    "bbox": [
+      175,
+      401,
+      315,
+      463
+    ]
+  },
+  {
+    "text": "7IMQENL",
+    "confidence": 0.7278884649276733,
+    "frame": 91,
+    "timestamp": 3.033333333333333,
+    "bbox": [
+      68,
+      387,
+      198,
+      441
+    ]
+  },
+  {
+    "text": "ITN37OWUI",
+    "confidence": 0.726437509059906,
+    "frame": 60,
+    "timestamp": 2.0,
+    "bbox": [
+      63,
+      375,
+      149,
+      418
+    ]
+  },
+  {
+    "text": "TN37CW14J3",
+    "confidence": 0.7249093055725098,
+    "frame": 108,
+    "timestamp": 3.6,
+    "bbox": [
+      157,
+      398,
+      296,
+      463
+    ]
+  },
+  {
+    "text": "TN37CW1433",
+    "confidence": 0.7243943214416504,
+    "frame": 106,
+    "timestamp": 3.533333333333333,
+    "bbox": [
+      146,
+      395,
+      286,
+      460
+    ]
+  },
+  {
+    "text": "TN37CW14I3",
+    "confidence": 0.7233055233955383,
+    "frame": 102,
+    "timestamp": 3.4,
+    "bbox": [
+      124,
+      392,
+      262,
+      454
+    ]
+  },
+  {
+    "text": "ECLM34CNL",
+    "confidence": 0.7188440561294556,
+    "frame": 107,
+    "timestamp": 3.566666666666667,
+    "bbox": [
+      151,
+      398,
+      291,
+      462
+    ]
+  },
+  {
+    "text": "TH37CW1433",
+    "confidence": 0.7169431447982788,
+    "frame": 88,
+    "timestamp": 2.933333333333333,
+    "bbox": [
+      56,
+      383,
+      181,
+      438
+    ]
+  },
+  {
+    "text": "CCBINO4CHU",
+    "confidence": 0.7157206535339355,
+    "frame": 90,
+    "timestamp": 3.0,
+    "bbox": [
+      64,
+      386,
+      195,
+      439
+    ]
+  },
+  {
+    "text": "TN37CW1453",
+    "confidence": 0.7123901844024658,
+    "frame": 117,
+    "timestamp": 3.9,
+    "bbox": [
+      218,
+      402,
+      354,
+      464
+    ]
+  },
+  {
+    "text": "CCVLMIZCN1",
+    "confidence": 0.7086736559867859,
+    "frame": 116,
+    "timestamp": 3.8666666666666667,
+    "bbox": [
+      211,
+      402,
+      349,
+      464
+    ]
+  },
+  {
+    "text": "TN57CW1433",
+    "confidence": 0.7030537724494934,
+    "frame": 123,
+    "timestamp": 4.1,
+    "bbox": [
+      248,
+      401,
+      377,
+      463
+    ]
+  },
+  {
+    "text": "TH37C1433",
+    "confidence": 0.6849692463874817,
+    "frame": 75,
+    "timestamp": 2.5,
+    "bbox": [
+      35,
+      372,
+      143,
+      418
+    ]
+  },
+  {
+    "text": "TN37CW4",
+    "confidence": 0.6839108467102051,
+    "frame": 128,
+    "timestamp": 4.266666666666667,
+    "bbox": [
+      280,
+      392,
+      404,
+      460
+    ]
+  },
+  {
+    "text": "CCPLM3CNL",
+    "confidence": 0.6719970703125,
+    "frame": 120,
+    "timestamp": 4.0,
+    "bbox": [
+      248,
+      401,
+      380,
+      464
+    ]
+  },
+  {
+    "text": "EEP1MD4CNL",
+    "confidence": 0.6667150259017944,
+    "frame": 121,
+    "timestamp": 4.033333333333333,
+    "bbox": [
+      245,
+      405,
+      374,
+      463
+    ]
+  },
+  {
+    "text": "TH37CH1433",
+    "confidence": 0.6651245355606079,
+    "frame": 51,
+    "timestamp": 1.7,
+    "bbox": [
+      66,
+      380,
+      144,
+      420
+    ]
+  },
+  {
+    "text": "TN37CW1DS7",
+    "confidence": 0.6641152501106262,
+    "frame": 126,
+    "timestamp": 4.2,
+    "bbox": [
+      273,
+      398,
+      395,
+      459
+    ]
+  },
+  {
+    "text": "TANCW1N",
+    "confidence": 0.6633817553520203,
+    "frame": 50,
+    "timestamp": 1.6666666666666667,
+    "bbox": [
+      65,
+      381,
+      143,
+      420
+    ]
+  },
+  {
+    "text": "TN37CWI433",
+    "confidence": 0.6629685163497925,
+    "frame": 125,
+    "timestamp": 4.166666666666667,
+    "bbox": [
+      260,
+      398,
+      387,
+      464
+    ]
+  },
+  {
+    "text": "TN37GWH33",
+    "confidence": 0.6527152061462402,
+    "frame": 124,
+    "timestamp": 4.133333333333334,
+    "bbox": [
+      255,
+      400,
+      382,
+      463
+    ]
+  },
+  {
+    "text": "TN37CW433",
+    "confidence": 0.6326257586479187,
+    "frame": 129,
+    "timestamp": 4.3,
+    "bbox": [
+      286,
+      391,
+      406,
+      458
+    ]
+  },
+  {
+    "text": "TN97C143",
+    "confidence": 0.6127274036407471,
+    "frame": 130,
+    "timestamp": 4.333333333333333,
+    "bbox": [
+      292,
+      391,
+      407,
+      454
+    ]
+  },
+  {
+    "text": "TN57CR43",
+    "confidence": 0.6065369844436646,
+    "frame": 133,
+    "timestamp": 4.433333333333334,
+    "bbox": [
+      329,
+      383,
+      440,
+      451
+    ]
+  },
+  {
+    "text": "TN37CY139",
+    "confidence": 0.5946023464202881,
+    "frame": 131,
+    "timestamp": 4.366666666666666,
+    "bbox": [
+      301,
+      386,
+      416,
+      455
+    ]
+  },
+  {
+    "text": "TN37CW1J",
+    "confidence": 0.5824829339981079,
+    "frame": 132,
+    "timestamp": 4.4,
+    "bbox": [
+      310,
+      382,
+      421,
+      452
+    ]
+  },
+  {
+    "text": "T143",
+    "confidence": 0.538785994052887,
+    "frame": 13,
+    "timestamp": 0.43333333333333335,
+    "bbox": [
+      25,
+      404,
+      93,
+      445
+    ]
+  },
+  {
+    "text": "ITN3CX143",
+    "confidence": 0.5306524634361267,
+    "frame": 36,
+    "timestamp": 1.2,
+    "bbox": [
+      39,
+      399,
+      109,
+      436
+    ]
+  },
+  {
+    "text": "TXCXU3",
+    "confidence": 0.5181372165679932,
+    "frame": 12,
+    "timestamp": 0.4,
+    "bbox": [
+      25,
+      405,
+      94,
+      444
+    ]
+  },
+  {
+    "text": "THCX1AN",
+    "confidence": 0.37570640444755554,
+    "frame": 6,
+    "timestamp": 0.2,
+    "bbox": [
+      27,
+      406,
+      93,
+      443
+    ]
+  }
+]

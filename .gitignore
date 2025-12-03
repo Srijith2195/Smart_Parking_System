@@ -1,0 +1,50 @@
+# Git ignore file for vehicle access control system
+
+# Environment files
+.env
+backend/.env
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+
+# Log files
+*.log
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Compiled Python files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS generated files
+Thumbs.db
+.DS_Store
+.DS_Store?
+
+# Upload directories
+static/uploads/
+static/cropped/
+
+# Model files (if large)
+*.pt
+*.pth
+models/
+
+# Local MongoDB data
+mongodb_data/

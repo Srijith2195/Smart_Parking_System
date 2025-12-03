@@ -1,0 +1,115 @@
+License Plate Detection Results
+Video: b2.mp4
+Detection Time: 2025-09-24 12:01:09
+Total Plates Found: 8
+
+==================================================
+ 1. TN74A1878    | Confidence: 0.496 | Frame: 12     | Time: 0.4s
+ 2. TN74A1876    | Confidence: 0.480 | Frame: 11     | Time: 0.4s
+ 3. TNA1876      | Confidence: 0.479 | Frame: 6      | Time: 0.2s
+ 4. TN4A1876     | Confidence: 0.475 | Frame: 2      | Time: 0.1s
+ 5. TH74A1876    | Confidence: 0.468 | Frame: 28     | Time: 0.9s
+ 6. 987HI        | Confidence: 0.424 | Frame: 62     | Time: 2.1s
+ 7. TN74A1376    | Confidence: 0.413 | Frame: 59     | Time: 2.0s
+ 8. TN7A1876     | Confidence: 0.401 | Frame: 3      | Time: 0.1s
+
+==================================================
+Raw data (JSON format):
+[
+  {
+    "text": "TN74A1878",
+    "confidence": 0.495869517326355,
+    "frame": 12,
+    "timestamp": 0.4,
+    "bbox": [
+      143,
+      497,
+      297,
+      551
+    ]
+  },
+  {
+    "text": "TN74A1876",
+    "confidence": 0.47996222972869873,
+    "frame": 11,
+    "timestamp": 0.36666666666666664,
+    "bbox": [
+      150,
+      500,
+      301,
+      552
+    ]
+  },
+  {
+    "text": "TNA1876",
+    "confidence": 0.4788324236869812,
+    "frame": 6,
+    "timestamp": 0.2,
+    "bbox": [
+      151,
+      500,
+      306,
+      556
+    ]
+  },
+  {
+    "text": "TN4A1876",
+    "confidence": 0.4748440384864807,
+    "frame": 2,
+    "timestamp": 0.06666666666666667,
+    "bbox": [
+      153,
+      503,
+      307,
+      556
+    ]
+  },
+  {
+    "text": "TH74A1876",
+    "confidence": 0.4677165150642395,
+    "frame": 28,
+    "timestamp": 0.9333333333333333,
+    "bbox": [
+      141,
+      493,
+      295,
+      545
+    ]
+  },
+  {
+    "text": "987HI",
+    "confidence": 0.42370250821113586,
+    "frame": 62,
+    "timestamp": 2.066666666666667,
+    "bbox": [
+      129,
+      490,
+      285,
+      544
+    ]
+  },
+  {
+    "text": "TN74A1376",
+    "confidence": 0.41331976652145386,
+    "frame": 59,
+    "timestamp": 1.9666666666666666,
+    "bbox": [
+      142,
+      494,
+      295,
+      547
+    ]
+  },
+  {
+    "text": "TN7A1876",
+    "confidence": 0.40084049105644226,
+    "frame": 3,
+    "timestamp": 0.1,
+    "bbox": [
+      154,
+      502,
+      308,
+      555
+    ]
+  }
+]

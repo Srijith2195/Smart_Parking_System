@@ -1,0 +1,17 @@
+pymongo==4.8.0
+python-dotenv==1.0.1
+Flask==3.0.3
+opencv-python==4.6.0.66
+ultralytics==8.0.196
+Pillow==10.0.1
+numpy==1.24.3
+torch==2.0.1
+torchvision==0.15.2
+paddleocr==2.7.0.3
+paddlepaddle==2.6.1
+qrcode==7.4.2
+Pillow==10.0.1
+# Payment gateway libraries (uncomment as needed)
+# razorpay==1.4.2
+# paytm==1.0.0
+# requests==2.31.0

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Receipt - Smart Parking System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #dbeafe;
+      --secondary: #059669;
+      --secondary-light: #d1fae5;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --dark: #1f2937;
+      --light: #ffffff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+      font-family: 'Inter', sans-serif;
+      background: var(--gray-50);
+      min-height: 100vh;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+    
+    .container { 
+      max-width: 800px; 
+      margin: 0 auto; 
+      padding: 20px; 
+    }
+    
+    .header { 
+      text-align: center; 
+      margin-bottom: 30px; 
+      padding: 30px;
+      background: var(--light);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-200);
+    }
+    
+    .header h1 { 
+      font-size: 2rem; 
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+    
+    .receipt-card { 
+      background: var(--light);
+      padding: 30px; 
+      border-radius: 12px; 
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border: 1px solid var(--gray-200);
+    }
+    
+    .receipt-header {
+      text-align: center;
+      border-bottom: 2px dashed var(--gray-200);
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .receipt-header h2 { 
+      color: var(--secondary);
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    
+    .receipt-details {
+      margin: 20px 0;
+    }
+    
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    
+    .detail-label {
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+    
+    .detail-value {
+      font-weight: 600;
+    }
+    
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-top: 2px solid var(--gray-300);
+      border-bottom: 2px solid var(--gray-300);
+      margin: 15px 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    
+    .total-label {
+      color: var(--dark);
+    }
+    
+    .total-value {
+      color: var(--secondary);
+    }
+    
+    .payment-info {
+      background: var(--secondary-light);
+      border: 1px solid var(--secondary);
+      border-radius: 8px;
+      padding: 15px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    
+    .payment-info i {
+      color: var(--secondary);
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    
+    .btn { 
+      background: var(--secondary);
+      color: white; 
+      border: none; 
+      padding: 14px 28px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-size: 16px; 
+      font-weight: 600; 
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      margin: 10px 5px;
+      text-decoration: none;
+    }
+    
+    .btn:hover { 
+      background: #047857;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .btn-secondary {
+      background: var(--primary);
+    }
+    
+    .btn-secondary:hover {
+      background: #1d4ed8;
+    }
+    
+    .print-only {
+      display: none;
+    }
+    
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { background: white; }
+      .receipt-card { box-shadow: none; border: none; }
+    }
+    
+    @media (max-width: 768px) {
+      .container { padding: 15px; }
+      .receipt-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="receipt-card" id="receipt">
+      <div class="receipt-header">
+        <h2><i class="fas fa-file-invoice"></i> Parking Receipt</h2>
+        <p>Transaction ID: {{ payment_details.token_id }}</p>
+        <p>Date: {{ payment_details.payment_time or payment_details.exit_time }}</p>
+      </div>
+
+      <div class="receipt-details">
+        <div class="detail-row">
+          <span class="detail-label">Plate Number</span>
+          <span class="detail-value">{{ payment_details.plate_number }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Vehicle Type</span>
+          <span class="detail-value">{{ payment_details.vehicle_type.title() }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Entry</span>
+          <span class="detail-value">{{ payment_details.entry_time }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Exit</span>
+          <span class="detail-value">{{ payment_details.exit_time }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Duration</span>
+          <span class="detail-value">{{ payment_details.duration }} minutes</span>
+        </div>
+      </div>
+
+      <div class="total-row">
+        <span class="total-label">Total Amount</span>
+        <span class="total-value">₹{{ "%.2f"|format(payment_details.amount) }}</span>
+      </div>
+
+      <div class="payment-info">
+        <i class="fas fa-check-circle"></i>
+        <h3>Payment Successful</h3>
+        <p>Method: UPI</p>
+      </div>
+
+      <div class="no-print" style="text-align:center; margin-top:20px;">
+        <button class="btn" onclick="window.print()">
+          <i class="fas fa-print"></i> Print / Save as PDF
+        </button>
+        <a href="{{ url_for('download_receipt') }}" class="btn btn-secondary">
+          <i class="fas fa-download"></i> Download Receipt
+        </a>
+        <a href="/" class="btn btn-secondary">
+          <i class="fas fa-home"></i> Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Optional: auto-open print dialog
+    // window.onload = () => window.print();
+  </script>
+</body>
+</html>

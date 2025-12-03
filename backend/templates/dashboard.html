@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Parking Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; }
+        .container { max-width: 1200px; margin: 30px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px #ccc; }
+        h1, h2 { text-align: center; }
+        .video-box { text-align: center; margin-bottom: 30px; }
+        .slots-container { display: flex; justify-content: space-around; gap: 20px; margin-bottom: 30px; }
+        .slot-type { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); flex: 1; }
+        .slot-type h3 { margin-top: 0; color: #333; text-align: center; }
+        .slot-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .stat-item { text-align: center; background: #f8f9fa; padding: 10px; border-radius: 4px; }
+        .stat-value { font-size: 1.5em; font-weight: bold; color: #007bff; }
+        .stat-label { font-size: 0.9em; color: #666; }
+        .price-tag { text-align: center; background: #28a745; color: white; padding: 5px; border-radius: 4px; margin-top: 10px; }
+        .status-indicator { height: 8px; border-radius: 4px; margin-top: 10px; }
+        .status-good { background: #28a745; }
+        .status-warning { background: #ffc107; }
+        .status-critical { background: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Live Parking Dashboard</h1>
+        <div class="video-box">
+            <img src="/live" width="640" height="480" alt="Live Webcam" style="border:2px solid #333; border-radius:8px;">
+        </div>
+        
+        <div class="slots-container">
+            <!-- Compact Slots -->
+            <div class="slot-type">
+                <h3>Compact Slots</h3>
+                <div class="slot-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">{{ status.compact.total }}</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ status.compact.available }}</div>
+                        <div class="stat-label">Available</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ status.compact.occupied }}</div>
+                        <div class="stat-label">Occupied</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ (status.compact.occupied / status.compact.total * 100)|round|int }}%</div>
+                        <div class="stat-label">Occupancy</div>
+                    </div>
+                </div>
+                <div class="price-tag">₹{{ status.compact.rate }}/hour</div>
+                <div class="status-indicator {{ 'status-good' if status.compact.available > 5 else 'status-warning' if status.compact.available > 2 else 'status-critical' }}"></div>
+            </div>
+
+            <!-- Standard Slots -->
+            <div class="slot-type">
+                <h3>Standard Slots</h3>
+                <div class="slot-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">{{ status.standard.total }}</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ status.standard.available }}</div>
+                        <div class="stat-label">Available</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ status.standard.occupied }}</div>
+                        <div class="stat-label">Occupied</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ (status.standard.occupied / status.standard.total * 100)|round|int }}%</div>
+                        <div class="stat-label">Occupancy</div>
+                    </div>
+                </div>
+                <div class="price-tag">₹{{ status.standard.rate }}/hour</div>
+                <div class="status-indicator {{ 'status-good' if status.standard.available > 8 else 'status-warning' if status.standard.available > 3 else 'status-critical' }}"></div>
+            </div>
+
+            <!-- Large Slots -->
+            <div class="slot-type">
+                <h3>Large Slots</h3>
+                <div class="slot-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">{{ status.large.total }}</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ status.large.available }}</div>
+                        <div class="stat-label">Available</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ status.large.occupied }}</div>
+                        <div class="stat-label">Occupied</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ (status.large.occupied / status.large.total * 100)|round|int }}%</div>
+                        <div class="stat-label">Occupancy</div>
+                    </div>
+                </div>
+                <div class="price-tag">₹{{ status.large.rate }}/hour</div>
+                <div class="status-indicator {{ 'status-good' if status.large.available > 3 else 'status-warning' if status.large.available > 1 else 'status-critical' }}"></div>
+            </div>
+        </div>
+
+        <h2>Currently Parked Vehicles</h2>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <thead>
+                <tr style="background: #f8f9fa;">
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Vehicle Type</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Plate Number</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Entry Time</th>
+                    <th style="padding: 12px; text-align: left; border-bottom: 2px solid #dee2e6;">Slot</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for vehicle in parked_vehicles %}
+                <tr>
+                    <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">{{ vehicle.vehicle_type }}</td>
+                    <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">{{ vehicle.plate_number }}</td>
+                    <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">{{ vehicle.entry_time }}</td>
+                    <td style="padding: 12px; border-bottom: 1px solid #dee2e6;">{{ vehicle.slot_id }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="text-align:center; margin-top:30px;">
+            <a href="/" style="color:#007bff; text-decoration:none;">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

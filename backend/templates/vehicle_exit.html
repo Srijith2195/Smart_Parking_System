@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vehicle Exit - Smart Parking System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #dbeafe;
+      --secondary: #059669;
+      --secondary-light: #d1fae5;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --dark: #1f2937;
+      --light: #ffffff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+      font-family: 'Inter', sans-serif;
+      background: var(--gray-50);
+      min-height: 100vh;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+    
+    .container { 
+      max-width: 1200px; 
+      margin: 0 auto; 
+      padding: 20px; 
+    }
+    
+    .header { 
+      text-align: center; 
+      margin-bottom: 30px; 
+      padding: 30px;
+      background: var(--light);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-200);
+    }
+    
+    .header h1 { 
+      font-size: 2.2rem; 
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    
+    .back-link {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--light);
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    
+    .back-link:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+    
+    .main-content { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 24px; 
+    }
+    
+    @media (max-width: 1024px) {
+      .main-content { grid-template-columns: 1fr; }
+    }
+    
+    .section { 
+      background: var(--light);
+      padding: 28px; 
+      border-radius: 12px; 
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      transition: all 0.2s ease;
+      border: 1px solid var(--gray-200);
+    }
+    
+    .section:hover {
+      box-shadow: var(--shadow-md);
+    }
+    
+    .section h3 { 
+      color: var(--dark); 
+      margin-bottom: 20px; 
+      font-size: 1.3rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .form-group { margin: 20px 0; }
+    
+    .form-group label { 
+      display: block; 
+      margin-bottom: 8px; 
+      color: var(--dark); 
+      font-weight: 500; 
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+    
+    .form-group input { 
+      width: 100%; 
+      padding: 12px 16px; 
+      border: 1px solid var(--gray-300); 
+      border-radius: 8px; 
+      font-size: 14px; 
+      transition: all 0.2s ease;
+      background: var(--light);
+    }
+    
+    .form-group input:focus { 
+      outline: none; 
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    
+    .btn { 
+      background: var(--primary);
+      color: white; 
+      border: none; 
+      padding: 12px 24px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-size: 14px; 
+      font-weight: 600; 
+      transition: all 0.2s ease;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    
+    .btn:hover { 
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .btn-danger { 
+      background: var(--danger);
+    }
+    
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+    
+    .btn-success { 
+      background: var(--secondary);
+    }
+    
+    .btn-success:hover {
+      background: #047857;
+    }
+    
+    .alert { 
+      padding: 16px 20px; 
+      margin: 16px 0; 
+      border-radius: 8px; 
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: slideIn 0.3s ease;
+      font-size: 0.95rem;
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .alert-warning { 
+      background: var(--warning-light); 
+      color: var(--warning); 
+      border: 1px solid var(--warning); 
+    }
+    
+    .alert-success { 
+      background: var(--secondary-light); 
+      color: var(--secondary); 
+      border: 1px solid var(--secondary); 
+    }
+    
+    .alert-info { 
+      background: var(--primary-light); 
+      color: var(--primary); 
+      border: 1px solid var(--primary); 
+    }
+    
+    .alert-danger { 
+      background: var(--danger-light); 
+      color: var(--danger); 
+      border: 1px solid var(--danger); 
+    }
+    
+    .bill-details {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .bill-row:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--secondary);
+    }
+    
+    .bill-label {
+      color: var(--gray-600);
+    }
+    
+    .bill-value {
+      font-weight: 600;
+    }
+    
+    .parked-vehicles {
+      margin-top: 20px;
+    }
+    
+    .vehicle-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 15px;
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .vehicle-info h4 {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .vehicle-info p {
+      color: var(--gray-600);
+      font-size: 0.9rem;
+    }
+    
+    @media (max-width: 768px) {
+      .container { 
+        margin: 10px; 
+        padding: 10px; 
+      }
+      
+      .header { 
+        padding: 20px 15px; 
+      }
+      
+      .header h1 { 
+        font-size: 1.8rem; 
+      }
+      
+      .main-content { 
+        grid-template-columns: 1fr; 
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="/" class="back-link">
+    <i class="fas fa-arrow-left"></i> Back to Main
+  </a>
+  
+  <div class="container">
+    <div class="header">
+      <h1>🚗 Vehicle Exit</h1>
+      <p>Process vehicle exit and generate billing information</p>
+    </div>
+
+    <div class="main-content">
+      <!-- Exit Form -->
+      <div class="section">
+        <h3><i class="fas fa-sign-out-alt"></i> Process Vehicle Exit</h3>
+        
+        <form id="exitForm">
+          <div class="form-group">
+            <label for="plateNumber">
+              <i class="fas fa-keyboard"></i> License Plate Number
+            </label>
+            <input type="text" id="plateNumber" name="plate_number" placeholder="Enter license plate number" required>
+          </div>
+          
+          <button type="submit" class="btn btn-danger">
+            <i class="fas fa-calculator"></i> Calculate Bill & Exit
+          </button>
+        </form>
+        
+        <div id="alertContainer"></div>
+        
+        <div id="billDetails" class="bill-details" style="display: none;">
+          <h4><i class="fas fa-receipt"></i> Billing Details</h4>
+          <div class="bill-row">
+            <span class="bill-label">License Plate:</span>
+            <span class="bill-value" id="billPlate">-</span>
+          </div>
+          <div class="bill-row">
+            <span class="bill-label">Entry Time:</span>
+            <span class="bill-value" id="billEntryTime">-</span>
+          </div>
+          <div class="bill-row">
+            <span class="bill-label">Exit Time:</span>
+            <span class="bill-value" id="billExitTime">-</span>
+          </div>
+          <div class="bill-row">
+            <span class="bill-label">Duration:</span>
+            <span class="bill-value" id="billDuration">-</span>
+          </div>
+          <div class="bill-row">
+            <span class="bill-label">Hourly Rate:</span>
+            <span class="bill-value" id="billRate">-</span>
+          </div>
+          <div class="bill-row">
+            <span class="bill-label">Total Bill:</span>
+            <span class="bill-value" id="billTotal">-</span>
+          </div>
+          <div class="bill-row">
+            <span class="bill-label">Slot ID:</span>
+            <span class="bill-value" id="billSlot">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Currently Parked Vehicles -->
+      <div class="section">
+        <h3><i class="fas fa-car"></i> Currently Parked Vehicles</h3>
+        
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle"></i>
+          <div>Select a vehicle from the list below to process exit, or enter plate number manually</div>
+        </div>
+        
+        <div class="parked-vehicles" id="parkedVehicles">
+          <p style="text-align: center; color: var(--gray-600);">Loading parked vehicles...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // DOM elements
+    const exitForm = document.getElementById('exitForm');
+    const alertContainer = document.getElementById('alertContainer');
+    const billDetails = document.getElementById('billDetails');
+    const parkedVehicles = document.getElementById('parkedVehicles');
+    
+    // Event listeners
+    exitForm.addEventListener('submit', processVehicleExit);
+    
+    // Load parked vehicles on page load
+    document.addEventListener('DOMContentLoaded', loadParkedVehicles);
+    
+    function processVehicleExit(e) {
+      e.preventDefault();
+      
+      const plateNumber = document.getElementById('plateNumber').value.trim();
+      
+      if (!plateNumber) {
+        showAlert('Please enter a license plate number', 'warning');
+        return;
+      }
+      
+      // Show processing
+      const submitBtn = exitForm.querySelector('button');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+      submitBtn.disabled = true;
+      
+      // Send request to process exit
+      fetch('/api/process_exit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          plate_number: plateNumber
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'success') {
+          // Show bill details
+          displayBillDetails(data);
+          showAlert(`Vehicle ${data.plate_number} exited successfully!`, 'success');
+          
+          // Clear form
+          document.getElementById('plateNumber').value = '';
+          
+          // Reload parked vehicles
+          loadParkedVehicles();
+        } else {
+          showAlert(data.message || 'Error processing vehicle exit', 'danger');
+        }
+      })
+      .catch(error => {
+        showAlert('Error processing vehicle exit: ' + error.message, 'danger');
+      })
+      .finally(() => {
+        // Reset button
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      });
+    }
+    
+    function displayBillDetails(data) {
+      document.getElementById('billPlate').textContent = data.plate_number;
+      document.getElementById('billEntryTime').textContent = data.entry_time;
+      document.getElementById('billExitTime').textContent = data.exit_time;
+      document.getElementById('billDuration').textContent = data.duration;
+      document.getElementById('billRate').textContent = `₹${data.hourly_rate}/hour`;
+      document.getElementById('billTotal').textContent = `₹${data.bill_amount.toFixed(2)}`;
+      document.getElementById('billSlot').textContent = data.slot_id;
+      
+      billDetails.style.display = 'block';
+    }
+    
+    function loadParkedVehicles() {
+      fetch('/api/parked_vehicles')
+        .then(response => response.json())
+        .then(data => {
+          if (data.vehicles && data.vehicles.length > 0) {
+            displayParkedVehicles(data.vehicles);
+          } else {
+            parkedVehicles.innerHTML = '<p style="text-align: center; color: var(--gray-600);">No vehicles currently parked</p>';
+          }
+        })
+        .catch(error => {
+          parkedVehicles.innerHTML = '<p style="text-align: center; color: var(--danger);">Error loading parked vehicles</p>';
+          console.error('Error loading parked vehicles:', error);
+        });
+    }
+    
+    function displayParkedVehicles(vehicles) {
+      parkedVehicles.innerHTML = '';
+      
+      vehicles.forEach(vehicle => {
+        const vehicleCard = document.createElement('div');
+        vehicleCard.className = 'vehicle-card';
+        vehicleCard.innerHTML = `
+          <div class="vehicle-info">
+            <h4>${vehicle.plate_number}</h4>
+            <p>Slot: ${vehicle.slot_id} | Type: ${vehicle.vehicle_type}</p>
+            <p>Entry: ${vehicle.entry_time}</p>
+          </div>
+          <button class="btn btn-success" onclick="selectVehicle('${vehicle.plate_number}')">
+            <i class="fas fa-check"></i> Select
+          </button>
+        `;
+        parkedVehicles.appendChild(vehicleCard);
+      });
+    }
+    
+    function selectVehicle(plateNumber) {
+      document.getElementById('plateNumber').value = plateNumber;
+      document.getElementById('plateNumber').focus();
+    }
+    
+    function showAlert(message, type) {
+      // Remove existing alerts
+      while (alertContainer.firstChild) {
+        alertContainer.removeChild(alertContainer.firstChild);
+      }
+      
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type}`;
+      
+      let icon = 'info-circle';
+      if (type === 'success') icon = 'check-circle';
+      else if (type === 'warning') icon = 'exclamation-triangle';
+      else if (type === 'danger') icon = 'exclamation-circle';
+      
+      alert.innerHTML = `
+        <i class="fas fa-${icon}"></i>
+        <div>${message}</div>
+      `;
+      
+      alertContainer.appendChild(alert);
+      
+      // Auto-remove after 5 seconds
+      setTimeout(() => {
+        if (alert.parentNode) {
+          alert.parentNode.removeChild(alert);
+        }
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

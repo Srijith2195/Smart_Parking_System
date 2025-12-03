@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Parking System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --secondary: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --dark: #1f2937;
+      --light: #f8fafc;
+      --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, var(--primary) 0%, #8b5cf6 100%);
+      min-height: 100vh;
+      color: var(--dark);
+    }
+    
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    
+    /* Enhanced Header */
+    .header { 
+      text-align: center; 
+      margin-bottom: 40px; 
+      padding: 50px 30px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .header h1 { 
+      font-size: 3.5rem; 
+      font-weight: 800;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .header p { 
+      color: #6b7280; 
+      font-size: 1.3rem; 
+      margin-bottom: 30px;
+    }
+    
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .nav-btn {
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    
+    .nav-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .nav-btn.secondary {
+      background: linear-gradient(135deg, var(--secondary), #059669);
+    }
+    
+    /* Dashboard */
+    .dashboard { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+      gap: 25px; 
+      margin-bottom: 40px; 
+    }
+    
+    .stats-card { 
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 30px; 
+      border-radius: 20px; 
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+      border-top: 4px solid var(--primary);
+    }
+    
+    .stats-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stats-card h3 { 
+      color: var(--dark); 
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .stat { 
+      display: flex; 
+      justify-content: space-between; 
+      margin: 18px 0; 
+      padding: 15px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    
+    .stat-value { 
+      font-weight: 700; 
+      font-size: 1.3rem; 
+      color: var(--primary);
+    }
+    
+    /* Main Content */
+    .main-content { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 30px; 
+    }
+    
+    .section { 
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 35px; 
+      border-radius: 20px; 
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+      transition: transform 0.3s ease;
+    }
+    
+    .section:hover {
+      transform: translateY(-2px);
+    }
+    
+    .section h3 { 
+      color: var(--dark); 
+      margin-bottom: 25px; 
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+    
+    /* Forms */
+    .form-group { margin: 25px 0; }
+    
+    .form-group label { 
+      display: block; 
+      margin-bottom: 10px; 
+      color: var(--dark); 
+      font-weight: 600; 
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .form-group input, .form-group select { 
+      width: 100%; 
+      padding: 16px 20px; 
+      border: 2px solid #e5e7eb; 
+      border-radius: 12px; 
+      font-size: 16px; 
+      transition: all 0.3s ease;
+      background: white;
+    }
+    
+    .form-group input:focus, .form-group select:focus { 
+      outline: none; 
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+    
+    .btn { 
+      background: linear-gradient(135deg, var(--primary), #8b5cf6); 
+      color: white; 
+      border: none; 
+      padding: 16px 30px; 
+      border-radius: 12px; 
+      cursor: pointer; 
+      font-size: 16px; 
+      font-weight: 600; 
+      transition: all 0.3s ease;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    
+    .btn:hover { 
+      transform: translateY(-2px); 
+    }
+    
+    .btn-danger { 
+      background: linear-gradient(135deg, var(--danger), #dc2626); 
+    }
+    
+    /* Alerts */
+    .alert { 
+      padding: 20px 25px; 
+      margin: 20px 0; 
+      border-radius: 12px; 
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      animation: slideIn 0.3s ease;
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .alert-warning { 
+      background: #fef3c7; 
+      color: #92400e; 
+      border: 1px solid #fbbf24; 
+    }
+    
+    .alert-success { 
+      background: #d1fae5; 
+      color: #065f46; 
+      border: 1px solid #34d399; 
+    }
+    
+    .alert-info { 
+      background: #dbeafe; 
+      color: #1e40af; 
+      border: 1px solid #60a5fa; 
+    }
+    
+    /* Slots */
+    .slots-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); 
+      gap: 15px; 
+      margin-top: 20px; 
+    }
+    
+    .slot { 
+      padding: 18px 12px; 
+      text-align: center; 
+      border-radius: 12px; 
+      font-weight: 700; 
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid;
+    }
+    
+    .slot.available { 
+      background: linear-gradient(135deg, var(--secondary), #059669);
+      color: white; 
+      border-color: var(--secondary);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+    
+    .slot.occupied { 
+      background: linear-gradient(135deg, var(--danger), #dc2626);
+      color: white; 
+      border-color: var(--danger);
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    }
+    
+    .slot:hover { 
+      transform: translateY(-3px) scale(1.05); 
+    }
+    
+    /* Slot Selection */
+    .slot-selection { margin: 20px 0; }
+    
+    .slot-selection label { 
+      display: flex; 
+      align-items: center; 
+      margin: 10px 0; 
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+    
+    .slot-selection label:hover {
+      background: #f3f4f6;
+    }
+    
+    .slot-selection input[type="radio"] { 
+      margin-right: 15px; 
+      transform: scale(1.3);
+      accent-color: var(--primary);
+    }
+    
+    .slot-selection input[type="radio"]:checked + .slot { 
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: white; 
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+    }
+    
+    /* Results */
+    .result { text-align: center; margin-top: 25px; }
+    
+    .bill { 
+      font-size: 2rem; 
+      font-weight: 800; 
+      color: var(--secondary);
+      margin: 20px 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      border-radius: 12px;
+      border: 2px solid var(--secondary);
+    }
+    
+    .plate-image { 
+      margin-top: 20px; 
+      max-width: 300px; 
+      border: 3px solid var(--primary); 
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .main-content { grid-template-columns: 1fr; }
+      .dashboard { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    }
+    
+    @media (max-width: 768px) {
+      .container { padding: 15px; }
+      .header h1 { font-size: 2.5rem; }
+      .nav-buttons { flex-direction: column; align-items: center; }
+      .nav-btn { width: 100%; max-width: 300px; justify-content: center; }
+      .dashboard { grid-template-columns: 1fr; }
+      .section { padding: 25px 20px; }
+      .slots-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚗 Smart Parking System</h1>
+      <p>Intelligent parking management made simple and efficient</p>
+      <div class="nav-buttons">
+        <a href="/video_detection" class="nav-btn">
+          <i class="fas fa-video"></i> Live Video Detection
+        </a>
+        <a href="/admin" class="nav-btn secondary">
+          <i class="fas fa-cog"></i> Admin Panel
+        </a>
+      </div>
+    </div>
+
+    <!-- Dashboard Stats -->
+    <div class="dashboard">
+      <div class="stats-card">
+        <h3><i class="fas fa-chart-bar"></i> Parking Status</h3>
+        {% if slots %}
+          {% for slot_type, total, available in slots %}
+            <div class="stat">
+              <span>{{ slot_type }}s:</span>
+              <span class="stat-value">{{ available }}/{{ total }} available</span>
+            </div>
+          {% endfor %}
+        {% endif %}
+        <div class="stat">
+          <span>Total Vehicles:</span>
+          <span class="stat-value">{{ current_vehicles or 0 }}</span>
+        </div>
+      </div>
+      
+      <div class="stats-card">
+        <h3><i class="fas fa-rupee-sign"></i> Pricing</h3>
+        <div class="stat">
+          <span>Car (per hour):</span>
+          <span class="stat-value">₹30</span>
+        </div>
+        <div class="stat">
+          <span>Bike (per hour):</span>
+          <span class="stat-value">₹15</span>
+        </div>
+        <div class="stat">
+          <span>Min. Charge:</span>
+          <span class="stat-value">1 hour</span>
+        </div>
+      </div>
+      
+      <div class="stats-card">
+        <h3><i class="fas fa-clock"></i> Support</h3>
+        <div class="stat">
+          <span>Operating:</span>
+          <span class="stat-value">24/7</span>
+        </div>
+        <div class="stat">
+          <span>Phone:</span>
+          <span class="stat-value">+91 80722 91071</span>
+        </div>
+        <div class="stat">
+          <span>Email:</span>
+          <span class="stat-value">support@smartpark.com</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <!-- Left Column -->
+      <div>
+        <!-- Vehicle Parking -->
+        <div class="section">
+          <h3><i class="fas fa-car-side"></i> Park Your Vehicle</h3>
+          <form action="/book_slot" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+              <label for="booking_image"><i class="fas fa-upload"></i> Upload Vehicle Image:</label>
+              <input type="file" id="booking_image" name="image" accept="image/*,video/*" required>
+              <small style="color: #6b7280; font-size: 0.9rem; margin-top: 5px; display: block;">
+                We'll automatically detect your license plate and vehicle type
+              </small>
+            </div>
+            <button type="submit" class="btn">
+              <i class="fas fa-search"></i> Find Available Slot & Park
+            </button>
+          </form>
+          
+          {% if booking_success %}
+            <div class="alert alert-success">
+              <i class="fas fa-check-circle"></i>
+              <div>
+                <strong>Vehicle Parked Successfully!</strong><br>
+                <strong>Token ID:</strong> {{ token_id }}<br>
+                <strong>Slot:</strong> {{ slot_number }}<br>
+                <strong>Vehicle:</strong> {{ plate_number }} ({{ vehicle_type }})<br>
+                <strong>Entry Time:</strong> {{ entry_time }}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if plate_detected %}
+            <div class="alert alert-info">
+              <i class="fas fa-info-circle"></i>
+              <div>
+                <h4>Detected Information:</h4>
+                <p><strong>License Plate:</strong> {{ plate_number }}</p>
+                <p><strong>Vehicle Type:</strong> {{ vehicle_type }}</p>
+                
+                {% if plate_image %}
+                  <img src="{{ url_for('static', filename='cropped/' + plate_image) }}" alt="Detected License Plate" style="max-width: 200px; border: 2px solid #ddd; border-radius: 8px; margin: 10px 0;">
+                {% endif %}
+                
+                <h5 style="margin-top: 15px;">Select Your Parking Slot:</h5>
+                <form action="/confirm_booking" method="post">
+                  <input type="hidden" name="plate_number" value="{{ plate_number }}">
+                  <input type="hidden" name="vehicle_type" value="{{ vehicle_type }}">
+                  
+                  <div class="slot-selection">
+                    {% for item in available_slots %}
+                      <label>
+                        <input type="radio" name="slot_id" value="{{ item.slot_number }}" required>
+                        <span class="slot available">{{ item.slot_number }}</span>
+                      </label>
+                    {% endfor %}
+                  </div>
+                  
+                  {% if not available_slots %}
+                    <div class="alert alert-warning">
+                      <i class="fas fa-exclamation-triangle"></i>
+                      No available {{ vehicle_type|lower }} slots at the moment. Please try again later.
+                    </div>
+                  {% else %}
+                    <button type="submit" class="btn">
+                      <i class="fas fa-parking"></i> Park Here
+                    </button>
+                  {% endif %}
+                </form>
+              </div>
+            </div>
+          {% endif %}
+
+          {% if booking_error or warning %}
+            <div class="alert alert-warning">
+              <i class="fas fa-exclamation-triangle"></i> {{ booking_error or warning }}
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Vehicle Exit -->
+        <div class="section">
+          <h3><i class="fas fa-sign-out-alt"></i> Vehicle Exit</h3>
+          <form action="/exit" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+              <label for="exit_image"><i class="fas fa-upload"></i> Upload Vehicle Image:</label>
+              <input type="file" id="exit_image" name="image" accept="image/*,video/*" required>
+            </div>
+            <button type="submit" class="btn btn-danger">
+              <i class="fas fa-sign-out-alt"></i> Register Exit & Generate Bill
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <!-- Live Slot Status -->
+        <div class="section">
+          <h3><i class="fas fa-th-large"></i> Live Slot Status</h3>
+          <div id="slots-container">
+            {% if all_slots %}
+              <div style="margin-bottom: 20px;">
+                <h4 style="color: var(--dark); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                  <i class="fas fa-car"></i> Car Slots
+                </h4>
+                <div class="slots-grid">
+                  {% for slot in all_slots %}
+                    {% if slot.slot_type == 'CAR' %}
+                      <div class="slot {{ 'available' if slot.is_available else 'occupied' }}" 
+                           title="{{ 'Available' if slot.is_available else 'Occupied by ' + (slot.current_vehicle or 'Unknown') }}">
+                        {{ slot.slot_number }}
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+              
+              <div>
+                <h4 style="color: var(--dark); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                  <i class="fas fa-motorcycle"></i> Bike Slots
+                </h4>
+                <div class="slots-grid">
+                  {% for slot in all_slots %}
+                    {% if slot.slot_type == 'BIKE' %}
+                      <div class="slot {{ 'available' if slot.is_available else 'occupied' }}" 
+                           title="{{ 'Available' if slot.is_available else 'Occupied by ' + (slot.current_vehicle or 'Unknown') }}">
+                        {{ slot.slot_number }}
+                      </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+            {% else %}
+              <p>Loading slot status...</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    {% if plate_number %}
+      <div class="section" style="margin-top: 30px;">
+        <h3><i class="fas fa-clipboard-list"></i> Processing Results</h3>
+        <div class="result">
+          <h4>Detected Plate: <strong>{{ plate_number }}</strong></h4>
+
+          {% if warning %}
+            <div class="alert alert-warning">
+              <i class="fas fa-exclamation-triangle"></i> {{ warning }}
+            </div>
+          {% else %}
+            {% if action == "entry" %}
+              <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                  <strong>Vehicle Entry Successful!</strong><br>
+                  <strong>Token ID:</strong> {{ token_id }}<br>
+                  <strong>Slot Assigned:</strong> {{ slot_id }}<br>
+                  <strong>Vehicle Type:</strong> {{ vehicle_type }}
+                </div>
+              </div>
+            {% elif action == "exit" %}
+              <div class="alert alert-success">
+                <i class="fas fa-door-open"></i>
+                <div>
+                  <strong>Vehicle Exit Successful!</strong><br>
+                  <strong>Token ID:</strong> {{ token_id }}<br>
+                  <strong>Slot Released:</strong> {{ slot_id }}
+                </div>
+              </div>
+              <div class="bill">
+                <i class="fas fa-rupee-sign"></i> Total Bill: ₹{{ "%.2f"|format(bill) }}
+              </div>
+            {% endif %}
+          {% endif %}
+
+          {% if plate_image %}
+            <img src="{{ url_for('static', filename='cropped/' + plate_image) }}" alt="Detected License Plate" class="plate-image">
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if warning and not plate_number %}
+      <div class="alert alert-warning">
+        <i class="fas fa-exclamation-triangle"></i> {{ warning }}
+      </div>
+    {% endif %}
+  </div>
+
+  <script>
+    // Auto-refresh slot status
+    function updateSlots() {
+      fetch('/api/live_slots')
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'success' && data.slots) {
+            const container = document.getElementById('slots-container');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const carSlots = data.slots.filter(slot => slot.slot_type === 'CAR');
+            const bikeSlots = data.slots.filter(slot => slot.slot_type === 'BIKE');
+            
+            if (carSlots.length > 0) {
+              const carSection = document.createElement('div');
+              carSection.style.marginBottom = '20px';
+              carSection.innerHTML = '<h4 style="color: var(--dark); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-car"></i> Car Slots</h4>';
+              
+              const carContainer = document.createElement('div');
+              carContainer.className = 'slots-grid';
+              carSlots.forEach(slot => {
+                const slotEl = document.createElement('div');
+                slotEl.className = `slot ${slot.is_available ? 'available' : 'occupied'}`;
+                slotEl.textContent = slot.slot_number;
+                slotEl.title = slot.is_available ? 'Available' : `Occupied by ${slot.current_vehicle || 'Unknown'}`;
+                carContainer.appendChild(slotEl);
+              });
+              carSection.appendChild(carContainer);
+              container.appendChild(carSection);
+            }
+            
+            if (bikeSlots.length > 0) {
+              const bikeSection = document.createElement('div');
+              bikeSection.innerHTML = '<h4 style="color: var(--dark); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-motorcycle"></i> Bike Slots</h4>';
+              
+              const bikeContainer = document.createElement('div');
+              bikeContainer.className = 'slots-grid';
+              bikeSlots.forEach(slot => {
+                const slotEl = document.createElement('div');
+                slotEl.className = `slot ${slot.is_available ? 'available' : 'occupied'}`;
+                slotEl.textContent = slot.slot_number;
+                slotEl.title = slot.is_available ? 'Available' : `Occupied by ${slot.current_vehicle || 'Unknown'}`;
+                bikeContainer.appendChild(slotEl);
+              });
+              bikeSection.appendChild(bikeContainer);
+              container.appendChild(bikeSection);
+            }
+          }
+        })
+        .catch(error => {
+          console.error('Error fetching slots:', error);
+        });
+    }
+    
+    // Form loading states
+    document.addEventListener('DOMContentLoaded', function() {
+      const forms = document.querySelectorAll('form');
+      forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+          const fileInput = form.querySelector('input[type="file"]');
+          if (fileInput && !fileInput.files.length) {
+            e.preventDefault();
+            alert('Please select a file to upload.');
+            return false;
+          }
+          
+          const submitBtn = form.querySelector('.btn');
+          if (submitBtn) {
+            submitBtn.classList.add('loading');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+          }
+        });
+      });
+      
+      updateSlots();
+    });
+    
+    setInterval(updateSlots, 5000);
+  </script>
+</body>
+</html>

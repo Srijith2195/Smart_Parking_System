@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enhanced Video Detection - Smart Parking System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #dbeafe;
+      --secondary: #059669;
+      --secondary-light: #d1fae5;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --dark: #1f2937;
+      --light: #ffffff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+      font-family: 'Inter', sans-serif;
+      background: var(--gray-50);
+      min-height: 100vh;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+    
+    .container { 
+      max-width: 1400px; 
+      margin: 0 auto; 
+      padding: 20px; 
+    }
+    
+    .header { 
+      text-align: center; 
+      margin-bottom: 30px; 
+      padding: 40px 30px;
+      background: var(--light);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-200);
+    }
+    
+    .header h1 { 
+      font-size: 2.5rem; 
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--dark);
+    }
+    
+    .header p { 
+      color: var(--gray-600); 
+      font-size: 1.1rem; 
+      margin-bottom: 25px;
+    }
+    
+    .back-link {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: var(--light);
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    
+    .back-link:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+    
+    .main-content { 
+      display: grid; 
+      grid-template-columns: 2fr 1fr; 
+      gap: 30px; 
+    }
+    
+    @media (max-width: 1024px) {
+      .main-content { grid-template-columns: 1fr; }
+    }
+    
+    .video-section { 
+      background: var(--light);
+      padding: 25px; 
+      border-radius: 12px; 
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-200);
+    }
+    
+    .video-section h3 { 
+      color: var(--dark); 
+      margin-bottom: 20px; 
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .camera-selection {
+      margin-bottom: 25px;
+      padding: 20px;
+      background: var(--gray-50);
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+    }
+    
+    .camera-selection h4 {
+      margin-bottom: 15px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .camera-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    
+    .camera-option {
+      padding: 15px;
+      border: 2px solid var(--gray-200);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    
+    .camera-option:hover {
+      border-color: var(--primary);
+    }
+    
+    .camera-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    
+    .camera-option i {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+    
+    .camera-option h5 {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .camera-option p {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+    }
+    
+    .video-container { 
+      position: relative; 
+      margin-bottom: 20px; 
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--gray-300);
+    }
+    
+    .video-stream { 
+      width: 100%; 
+      max-width: 100%; 
+      height: 450px; 
+      background: #000;
+      display: block;
+    }
+    
+    .controls { 
+      display: flex; 
+      gap: 15px; 
+      margin-bottom: 20px; 
+      flex-wrap: wrap; 
+    }
+    
+    .btn { 
+      background: var(--primary);
+      color: white; 
+      border: none; 
+      padding: 12px 25px; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      font-size: 14px; 
+      font-weight: 600; 
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    
+    .btn:hover { 
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .btn:disabled:hover {
+      background: var(--primary);
+      transform: none;
+      box-shadow: var(--shadow);
+    }
+    
+    .btn-danger { 
+      background: var(--danger);
+    }
+    
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+    
+    .btn-success { 
+      background: var(--secondary);
+    }
+    
+    .btn-success:hover {
+      background: #047857;
+    }
+    
+    .status-panel { 
+      background: var(--light);
+      padding: 25px; 
+      border-radius: 12px; 
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-200);
+    }
+    
+    .status-panel h3 { 
+      color: var(--dark); 
+      margin-bottom: 20px; 
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .status-indicator { 
+      display: flex; 
+      align-items: center; 
+      margin: 15px 0; 
+      padding: 15px;
+      background: var(--gray-50);
+      border-radius: 8px;
+    }
+    
+    .status-dot { 
+      width: 14px; 
+      height: 14px; 
+      border-radius: 50%; 
+      margin-right: 12px; 
+    }
+    
+    .status-dot.active { 
+      background: var(--secondary); 
+    }
+    
+    .status-dot.inactive { 
+      background: var(--danger); 
+    }
+    
+    .detection-info {
+      margin: 20px 0;
+      padding: 20px;
+      background: var(--gray-50);
+      border-radius: 10px;
+      border: 1px solid var(--gray-200);
+    }
+    
+    .detection-info h4 {
+      margin-bottom: 15px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 15px;
+    }
+    
+    .info-card {
+      background: var(--light);
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .info-card .number { 
+      font-size: 1.8rem; 
+      font-weight: 700; 
+      color: var(--primary);
+      margin: 5px 0;
+    }
+    
+    .info-card .label { 
+      color: var(--gray-600); 
+      font-size: 0.9rem; 
+    }
+    
+    .detection-log { 
+      background: var(--gray-50); 
+      border: 1px solid var(--gray-200); 
+      border-radius: 8px; 
+      padding: 15px; 
+      margin-top: 20px; 
+      max-height: 300px; 
+      overflow-y: auto; 
+    }
+    
+    .detection-item { 
+      background: var(--light); 
+      border: 1px solid var(--gray-200); 
+      border-radius: 8px; 
+      padding: 12px; 
+      margin: 8px 0; 
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .detection-item .plate-info { 
+      font-weight: 700; 
+      color: var(--primary); 
+      font-size: 1.1rem;
+    }
+    
+    .detection-item .vehicle-info { 
+      color: var(--gray-600); 
+      font-size: 0.95rem; 
+      margin: 5px 0;
+    }
+    
+    .detection-item .timestamp { 
+      color: var(--gray-600); 
+      font-size: 0.85rem; 
+      text-align: right;
+      margin-top: 5px;
+    }
+    
+    .alert { 
+      padding: 15px; 
+      margin: 15px 0; 
+      border-radius: 8px; 
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    
+    .alert-info { 
+      background: var(--primary-light); 
+      color: var(--primary); 
+      border: 1px solid var(--primary); 
+    }
+    
+    .alert-success { 
+      background: var(--secondary-light); 
+      color: var(--secondary); 
+      border: 1px solid var(--secondary); 
+    }
+    
+    .alert-warning { 
+      background: var(--warning-light); 
+      color: var(--warning); 
+      border: 1px solid var(--warning); 
+    }
+    
+    .alert-danger { 
+      background: var(--danger-light); 
+      color: var(--danger); 
+      border: 1px solid var(--danger); 
+    }
+    
+    .parking-slot-display {
+      margin-top: 20px;
+      padding: 20px;
+      background: var(--light);
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow);
+    }
+    
+    .parking-slot-display h4 {
+      margin-bottom: 15px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .slot-type-section {
+      margin-bottom: 25px;
+      background: var(--gray-50);
+      border-radius: 10px;
+      padding: 15px;
+      border: 1px solid var(--gray-200);
+    }
+    
+    .slot-type-title {
+      font-weight: 700;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gray-300);
+    }
+    
+    .slots-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+      gap: 12px;
+    }
+    
+    .slot-item {
+      padding: 20px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-align: center;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      border: 2px solid;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    
+    .slot-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    
+    .slot-item.available {
+      background: var(--secondary-light);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    
+    .slot-item.occupied {
+      background: var(--danger-light);
+      color: var(--danger);
+      border-color: var(--danger);
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    
+    .slot-item.available:hover {
+      background: var(--secondary);
+      color: white;
+    }
+    
+    .slot-pricing {
+      font-size: 0.7rem;
+      font-weight: 500;
+      margin-top: 3px;
+      display: block;
+    }
+    
+    .processing-overlay { 
+      position: absolute; 
+      top: 0; 
+      left: 0; 
+      right: 0; 
+      bottom: 0; 
+      background: rgba(0,0,0,0.8); 
+      display: none; 
+      align-items: center; 
+      justify-content: center; 
+      color: white; 
+      font-size: 1.5rem;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 10;
+      border-radius: 10px;
+    }
+    
+    .processing-overlay.active { 
+      display: flex; 
+    }
+    
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    @media (max-width: 768px) {
+      .container { 
+        margin: 10px; 
+        padding: 10px; 
+      }
+      
+      .header { 
+        padding: 25px 15px; 
+      }
+      
+      .header h1 { 
+        font-size: 2rem; 
+      }
+      
+      .video-stream { 
+        height: 300px; 
+      }
+      
+      .controls { 
+        flex-direction: column; 
+      }
+      
+      .btn { 
+        width: 100%; 
+        justify-content: center; 
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="/" class="back-link">
+    <i class="fas fa-arrow-left"></i> Back to Main
+  </a>
+  
+  <div class="container">
+    <div class="header">
+      <h1>🎥 Enhanced Video Detection</h1>
+      <p>Real-time vehicle and license plate detection with automatic parking processing</p>
+    </div>
+
+    <div class="main-content">
+      <!-- Video Section -->
+      <div class="video-section">
+        <h3><i class="fas fa-video"></i> Live Video Stream</h3>
+        
+        <div class="camera-selection">
+          <h4><i class="fas fa-camera"></i> Select Camera Source</h4>
+          <div class="camera-options">
+            <div class="camera-option selected" data-source="0">
+              <i class="fas fa-laptop"></i>
+              <h5>Laptop Camera</h5>
+              <p>Built-in webcam</p>
+            </div>
+            <div class="camera-option" data-source="1">
+              <i class="fas fa-usb"></i>
+              <h5>USB Camera</h5>
+              <p>External webcam</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="video-container">
+          <img id="videoStream" class="video-stream" src="" alt="Video Stream">
+          <div id="processingOverlay" class="processing-overlay">
+            <div class="spinner"></div>
+            <div>Processing detection...</div>
+          </div>
+          <div id="videoError" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255,0,0,0.8); color: white; padding: 20px; border-radius: 8px; text-align: center; z-index: 10;">
+            <h4><i class="fas fa-exclamation-triangle"></i> Camera Error</h4>
+            <p>Unable to access camera feed</p>
+            <button onclick="retryVideoFeed()" class="btn" style="margin-top: 10px; width: auto; padding: 8px 16px;">
+              <i class="fas fa-redo"></i> Retry
+            </button>
+          </div>
+        </div>
+        
+        <div class="controls">
+          <button id="startBtn" class="btn btn-success">
+            <i class="fas fa-play"></i> Start Detection
+          </button>
+          <button id="stopBtn" class="btn btn-danger" disabled>
+            <i class="fas fa-stop"></i> Stop Detection
+          </button>
+          <button id="processBtn" class="btn" disabled onclick="processLastDetection()">
+            <i class="fas fa-car"></i> Park Vehicle
+          </button>
+        </div>
+        
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle"></i>
+          <div>
+            <strong>Instructions:</strong><br>
+            • Select your camera source (laptop or USB)<br>
+            • Click "Start Detection" to begin real-time vehicle detection<br>
+            • Position vehicles with license plates in front of the camera<br>
+            • The system will automatically detect cars, bikes, and their license plates<br>
+            • Use "Park Vehicle" to register the detected vehicle for parking
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Panel -->
+      <div class="status-panel">
+        <h3><i class="fas fa-chart-bar"></i> Detection Status</h3>
+        
+        <div class="status-indicator">
+          <div id="detectionStatus" class="status-dot inactive"></div>
+          <span id="detectionStatusText">Detection Inactive</span>
+        </div>
+        
+        <div class="detection-info">
+          <h4><i class="fas fa-info-circle"></i> Detection Statistics</h4>
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="number" id="totalDetections">0</div>
+              <div class="label">Total Detections</div>
+            </div>
+            <div class="info-card">
+              <div class="number" id="carsDetected">0</div>
+              <div class="label">Cars</div>
+            </div>
+            <div class="info-card">
+              <div class="number" id="bikesDetected">0</div>
+              <div class="label">Bikes</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="detection-log">
+          <h4><i class="fas fa-history"></i> Recent Detections</h4>
+          <div id="detectionLog">
+            <p style="text-align: center; color: var(--gray-600);">No detections yet</p>
+          </div>
+        </div>
+        
+        <div class="parking-slot-display">
+          <h4><i class="fas fa-parking"></i> Parking Slot Status</h4>
+          <div id="slotStatus">
+            <p style="text-align: center; color: var(--gray-600);">Start detection to view slot status</p>
+          </div>
+          <div class="slots-container" id="slotsContainer">
+            <!-- Slots will be populated dynamically -->
+          </div>
+        </div>
+        
+        <!-- Detected Vehicle Information -->
+        <div class="parking-slot-display" id="detectedVehicleSection" style="display: none; margin-top: 20px;">
+          <h4><i class="fas fa-car"></i> Detected Vehicle Information</h4>
+          <div id="detectedVehicleInfo" style="background: var(--gray-50); padding: 15px; border-radius: 8px; border: 1px solid var(--gray-200);">
+            <p style="text-align: center; color: var(--gray-600);">No vehicle detected yet</p>
+          </div>
+        </div>
+        
+        <div id="alertContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isDetecting = false;
+    let selectedCamera = 0;
+    let lastDetection = null;
+    let detectionInterval = null;
+    let stats = {
+      total: 0,
+      cars: 0,
+      bikes: 0
+    };
+
+    // DOM elements
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const processBtn = document.getElementById('processBtn');
+    const detectionStatus = document.getElementById('detectionStatus');
+    const detectionStatusText = document.getElementById('detectionStatusText');
+    const detectionLog = document.getElementById('detectionLog');
+    const totalDetections = document.getElementById('totalDetections');
+    const carsDetected = document.getElementById('carsDetected');
+    const bikesDetected = document.getElementById('bikesDetected');
+    const alertContainer = document.getElementById('alertContainer');
+    const processingOverlay = document.getElementById('processingOverlay');
+    const videoStream = document.getElementById('videoStream');
+    const videoError = document.getElementById('videoError');
+    const cameraOptions = document.querySelectorAll('.camera-option');
+
+    // Event listeners
+    startBtn.addEventListener('click', startDetection);
+    stopBtn.addEventListener('click', stopDetection);
+    cameraOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        cameraOptions.forEach(opt => opt.classList.remove('selected'));
+        option.classList.add('selected');
+        selectedCamera = parseInt(option.dataset.source);
+        if (isDetecting) {
+          // Restart detection with new camera
+          stopDetection();
+          setTimeout(startDetection, 500);
+        }
+      });
+    });
+
+    function startDetection() {
+      // Show processing overlay
+      processingOverlay.classList.add('active');
+      
+      fetch('/start_detection', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          video_source: selectedCamera
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        processingOverlay.classList.remove('active');
+        
+        if (data.status === 'success') {
+          isDetecting = true;
+          updateUI();
+          showAlert('Video detection started successfully!', 'success');
+          startStatusUpdates();
+          
+          // Start video feed
+          const timestamp = new Date().getTime();
+          videoStream.src = `/video_feed_live_entry?t=${timestamp}`;
+          videoError.style.display = 'none';
+        } else {
+          showAlert('Failed to start detection: ' + data.message, 'danger');
+          processingOverlay.classList.remove('active');
+        }
+      })
+      .catch(error => {
+        showAlert('Error starting detection: ' + error.message, 'danger');
+        processingOverlay.classList.remove('active');
+      });
+    }
+
+    function stopDetection() {
+      fetch('/stop_detection', {
+        method: 'POST'
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.status === 'success') {
+          isDetecting = false;
+          updateUI();
+          showAlert('Video detection stopped.', 'info');
+          stopStatusUpdates();
+          
+          // Stop video feed
+          videoStream.src = '';
+        } else {
+          showAlert('Failed to stop detection: ' + data.message, 'danger');
+        }
+      })
+      .catch(error => {
+        showAlert('Error stopping detection: ' + error.message, 'danger');
+      });
+    }
+
+    function processLastDetection() {
+      if (!lastDetection) {
+        showAlert('No recent detection to process', 'warning');
+        return;
+      }
+
+      processingOverlay.classList.add('active');
+      
+      fetch('/api/process_autonomy', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          plate_number: lastDetection.plate,
+          vehicle_type: lastDetection.vehicle_type,
+          vehicle_image_data: lastDetection.vehicle_image_data,
+          plate_image_data: lastDetection.plate_image_data
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        processingOverlay.classList.remove('active');
+        
+        if (data.status === 'success') {
+          // Redirect to success page with parameters
+          window.location.href = `/?plate=${data.plate}&slot=${data.slot}`;
+        } else if (data.status === 'warning') {
+          showAlert('Warning: ' + data.message, 'warning');
+        } else {
+          showAlert('Failed to process detection: ' + data.message, 'danger');
+        }
+      })
+      .catch(error => {
+        processingOverlay.classList.remove('active');
+        showAlert('Error processing detection: ' + error.message, 'danger');
+      });
+    }
+
+    function startStatusUpdates() {
+      detectionInterval = setInterval(updateStatus, 2000); // Update every 2 seconds
+    }
+
+    function stopStatusUpdates() {
+      if (detectionInterval) {
+        clearInterval(detectionInterval);
+        detectionInterval = null;
+      }
+    }
+
+    function updateStatus() {
+      fetch('/detection_status')
+      .then(response => response.json())
+      .then(data => {
+        if (data.is_detecting !== undefined) {
+          isDetecting = data.is_detecting;
+          updateUI();
+        }
+        
+        if (data.recent_detections) {
+          updateDetectionLog(data.recent_detections);
+        }
+        
+        if (data.detection_count !== undefined) {
+          stats.total = data.detection_count;
+          totalDetections.textContent = stats.total;
+        }
+        
+        // Update slot status
+        updateSlotStatus();
+      })
+      .catch(error => {
+        console.error('Error updating status:', error);
+      });
+    }
+
+    function updateSlotStatus() {
+      fetch('/api/slots_status')
+        .then(response => response.json())
+        .then(data => {
+          const slotStatus = document.getElementById('slotStatus');
+          const slotsContainer = document.getElementById('slotsContainer');
+          
+          if (data.slots && data.slots.length > 0) {
+            slotStatus.innerHTML = '<p style="text-align: center; color: var(--gray-600);">Select a parking slot for your vehicle:</p>';
+            slotsContainer.innerHTML = '';
+            
+            // Group slots by size category
+            const compactSlots = data.slots.filter(slot => slot.slot_type === 'COMPACT');
+            const standardSlots = data.slots.filter(slot => slot.slot_type === 'STANDARD');
+            const largeSlots = data.slots.filter(slot => slot.slot_type === 'LARGE');
+            
+            // Compact slots section
+            if (compactSlots.length > 0) {
+              const compactSection = document.createElement('div');
+              compactSection.className = 'slot-type-section';
+              compactSection.innerHTML = '<div class="slot-type-title"><i class="fas fa-motorcycle"></i> Compact Slots (₹10/hour)</div>';
+              
+              const compactContainer = document.createElement('div');
+              compactContainer.className = 'slots-container';
+              compactSlots.forEach(slot => {
+                const slotElement = document.createElement('div');
+                slotElement.className = `slot-item ${slot.occupied ? 'occupied' : 'available'}`;
+                slotElement.innerHTML = `${slot.slot_id}<span class="slot-pricing">₹10/hr</span>`;
+                slotElement.title = `${slot.slot_id} - ${slot.occupied ? 'Occupied' : 'Available'} (₹10/hour)`;
+                
+                // Add click event for available slots
+                if (!slot.occupied) {
+                  slotElement.addEventListener('click', () => {
+                    if (lastDetection) {
+                      selectSlotForParking(slot.slot_id, slot.slot_type);
+                    } else {
+                      showAlert('Please detect a vehicle first', 'warning');
+                    }
+                  });
+                }
+                
+                compactContainer.appendChild(slotElement);
+              });
+              compactSection.appendChild(compactContainer);
+              slotsContainer.appendChild(compactSection);
+            }
+            
+            // Standard slots section
+            if (standardSlots.length > 0) {
+              const standardSection = document.createElement('div');
+              standardSection.className = 'slot-type-section';
+              standardSection.innerHTML = '<div class="slot-type-title"><i class="fas fa-car"></i> Standard Slots (₹30/hour)</div>';
+              
+              const standardContainer = document.createElement('div');
+              standardContainer.className = 'slots-container';
+              standardSlots.forEach(slot => {
+                const slotElement = document.createElement('div');
+                slotElement.className = `slot-item ${slot.occupied ? 'occupied' : 'available'}`;
+                slotElement.innerHTML = `${slot.slot_id}<span class="slot-pricing">₹30/hr</span>`;
+                slotElement.title = `${slot.slot_id} - ${slot.occupied ? 'Occupied' : 'Available'} (₹30/hour)`;
+                
+                // Add click event for available slots
+                if (!slot.occupied) {
+                  slotElement.addEventListener('click', () => {
+                    if (lastDetection) {
+                      selectSlotForParking(slot.slot_id, slot.slot_type);
+                    } else {
+                      showAlert('Please detect a vehicle first', 'warning');
+                    }
+                  });
+                }
+                
+                standardContainer.appendChild(slotElement);
+              });
+              standardSection.appendChild(standardContainer);
+              slotsContainer.appendChild(standardSection);
+            }
+            
+            // Large slots section
+            if (largeSlots.length > 0) {
+              const largeSection = document.createElement('div');
+              largeSection.className = 'slot-type-section';
+              largeSection.innerHTML = '<div class="slot-type-title"><i class="fas fa-truck"></i> Large Slots (₹50/hour)</div>';
+              
+              const largeContainer = document.createElement('div');
+              largeContainer.className = 'slots-container';
+              largeSlots.forEach(slot => {
+                const slotElement = document.createElement('div');
+                slotElement.className = `slot-item ${slot.occupied ? 'occupied' : 'available'}`;
+                slotElement.innerHTML = `${slot.slot_id}<span class="slot-pricing">₹50/hr</span>`;
+                slotElement.title = `${slot.slot_id} - ${slot.occupied ? 'Occupied' : 'Available'} (₹50/hour)`;
+                
+                // Add click event for available slots
+                if (!slot.occupied) {
+                  slotElement.addEventListener('click', () => {
+                    if (lastDetection) {
+                      selectSlotForParking(slot.slot_id, slot.slot_type);
+                    } else {
+                      showAlert('Please detect a vehicle first', 'warning');
+                    }
+                  });
+                }
+                
+                largeContainer.appendChild(slotElement);
+              });
+              largeSection.appendChild(largeContainer);
+              slotsContainer.appendChild(largeSection);
+            }
+          } else {
+            slotStatus.innerHTML = '<p style="text-align: center; color: var(--gray-600);">No slot data available</p>';
+            slotsContainer.innerHTML = '';
+          }
+        })
+        .catch(error => {
+          console.error('Error loading slot status:', error);
+        });
+    }
+    
+    function selectSlotForParking(slotId, slotType) {
+      if (!lastDetection) {
+        showAlert('No vehicle detected. Please detect a vehicle first.', 'warning');
+        return;
+      }
+      
+      // Show confirmation dialog
+      const vehicleType = lastDetection.vehicle_type;
+      const plateNumber = lastDetection.plate;
+      
+      // Determine pricing based on slot type
+      let pricing = '₹30/hour';
+      if (slotType === 'COMPACT') pricing = '₹10/hour';
+      else if (slotType === 'STANDARD') pricing = '₹30/hour';
+      else if (slotType === 'LARGE') pricing = '₹50/hour';
+      
+      if (confirm(`Park vehicle ${plateNumber} (${vehicleType}) in slot ${slotId}?
+
+Pricing: ${pricing}
+
+Click OK to confirm parking.`)) {
+        // Process parking with selected slot
+        processParkingWithSlot(slotId);
+      }
+    }
+    
+    function processParkingWithSlot(slotId) {
+      if (!lastDetection) {
+        showAlert('No vehicle detected. Please detect a vehicle first.', 'warning');
+        return;
+      }
+      
+      processingOverlay.classList.add('active');
+      
+      // Use the new endpoint with slot selection
+      fetch('/api/process_autonomy_with_slot', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          plate_number: lastDetection.plate,
+          vehicle_type: lastDetection.vehicle_type,
+          vehicle_image_data: lastDetection.vehicle_image_data,
+          plate_image_data: lastDetection.plate_image_data,
+          selected_slot: slotId
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        processingOverlay.classList.remove('active');
+        
+        if (data.status === 'success') {
+          // Redirect to success page with parameters
+          window.location.href = `/?plate=${data.plate}&slot=${data.slot}`;
+        } else if (data.status === 'warning') {
+          showAlert('Warning: ' + data.message, 'warning');
+        } else {
+          showAlert('Failed to process detection: ' + data.message, 'danger');
+        }
+      })
+      .catch(error => {
+        processingOverlay.classList.remove('active');
+        showAlert('Error processing detection: ' + error.message, 'danger');
+      });
+    }
+    
+    function updateUI() {
+      if (isDetecting) {
+        detectionStatus.classList.remove('inactive');
+        detectionStatus.classList.add('active');
+        detectionStatusText.textContent = 'Detection Active';
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+      } else {
+        detectionStatus.classList.remove('active');
+        detectionStatus.classList.add('inactive');
+        detectionStatusText.textContent = 'Detection Inactive';
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+      }
+    }
+
+    function updateDetectionLog(detections) {
+      if (detections.length === 0) {
+        detectionLog.innerHTML = '<p style="text-align: center; color: var(--gray-600);">No detections yet</p>';
+        // Hide detected vehicle section when no detections
+        document.getElementById('detectedVehicleSection').style.display = 'none';
+        return;
+      }
+
+      detectionLog.innerHTML = '';
+      
+      // Update last detection and stats
+      if (detections.length > 0) {
+        const latest = detections[detections.length - 1];
+        lastDetection = {
+          plate: latest.plate.text,
+          vehicle_type: latest.vehicle.type,
+          timestamp: latest.timestamp,
+          vehicle_image_data: latest.vehicle_image_data,
+          plate_image_data: latest.plate_image_data
+        };
+        processBtn.disabled = false;
+        
+        // Update stats
+        stats.total = detections.length;
+        stats.cars = detections.filter(d => d.vehicle.type === 'car').length;
+        stats.bikes = detections.filter(d => d.vehicle.type === 'bike').length;
+        
+        totalDetections.textContent = stats.total;
+        carsDetected.textContent = stats.cars;
+        bikesDetected.textContent = stats.bikes;
+        
+        // Display detected vehicle information
+        displayDetectedVehicleInfo(lastDetection);
+      }
+
+      // Show last 5 detections
+      const recentDetections = detections.slice(-5).reverse();
+      
+      recentDetections.forEach(detection => {
+        const item = document.createElement('div');
+        item.className = 'detection-item';
+        
+        const timestamp = new Date(detection.timestamp).toLocaleTimeString();
+        
+        item.innerHTML = `
+          <div class="plate-info">${detection.plate.text}</div>
+          <div class="vehicle-info">Vehicle: ${detection.vehicle.type.toUpperCase()} (${(detection.vehicle.confidence * 100).toFixed(1)}%)</div>
+          <div class="timestamp">${timestamp}</div>
+        `;
+        
+        detectionLog.appendChild(item);
+      });
+    }
+    
+    function displayDetectedVehicleInfo(detection) {
+      const detectedVehicleSection = document.getElementById('detectedVehicleSection');
+      const detectedVehicleInfo = document.getElementById('detectedVehicleInfo');
+      
+      // Show the section
+      detectedVehicleSection.style.display = 'block';
+      
+      // Determine vehicle size category and pricing
+      let vehicleSize = 'Standard';
+      let pricing = '₹30/hour';
+      let icon = 'car';
+      
+      if (detection.vehicle_type.toLowerCase() === 'bike') {
+        vehicleSize = 'Compact';
+        pricing = '₹10/hour';
+        icon = 'motorcycle';
+      } else if (['truck', 'van', 'bus'].includes(detection.vehicle_type.toLowerCase())) {
+        vehicleSize = 'Large';
+        pricing = '₹50/hour';
+        icon = 'truck';
+      }
+      
+      // Create vehicle info HTML
+      detectedVehicleInfo.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+          <div style="font-size: 2rem; color: var(--primary);">
+            <i class="fas fa-${icon}"></i>
+          </div>
+          <div>
+            <h3 style="margin: 0 0 5px 0; color: var(--dark);">Vehicle Detected</h3>
+            <p style="margin: 0; color: var(--gray-600); font-size: 0.9rem;">
+              ${detection.vehicle_type.toUpperCase()} • ${vehicleSize} Size
+            </p>
+          </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+          <div style="background: var(--light); padding: 12px; border-radius: 8px; border: 1px solid var(--gray-200);">
+            <div style="font-size: 0.85rem; color: var(--gray-600);">License Plate</div>
+            <div style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">${detection.plate}</div>
+          </div>
+          
+          <div style="background: var(--light); padding: 12px; border-radius: 8px; border: 1px solid var(--gray-200);">
+            <div style="font-size: 0.85rem; color: var(--gray-600);">Pricing</div>
+            <div style="font-size: 1.2rem; font-weight: 700; color: var(--secondary);">${pricing}</div>
+          </div>
+        </div>
+        
+        <div style="margin-top: 15px; text-align: center;">
+          <p style="color: var(--gray-600); font-size: 0.9rem; margin: 0;">
+            <i class="fas fa-info-circle"></i> Select an available slot below to park this vehicle
+          </p>
+        </div>
+      `;
+    }
+    
+    function showAlert(message, type) {
+      // Remove existing alerts
+      while (alertContainer.firstChild) {
+        alertContainer.removeChild(alertContainer.firstChild);
+      }
+      
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type}`;
+      
+      let icon = 'info-circle';
+      if (type === 'success') icon = 'check-circle';
+      else if (type === 'warning') icon = 'exclamation-triangle';
+      else if (type === 'danger') icon = 'exclamation-circle';
+      
+      alert.innerHTML = `
+        <i class="fas fa-${icon}"></i>
+        <div>${message}</div>
+      `;
+      
+      alertContainer.appendChild(alert);
+      
+      // Auto-remove after 5 seconds
+      setTimeout(() => {
+        if (alert.parentNode) {
+          alert.parentNode.removeChild(alert);
+        }
+      }, 5000);
+    }
+
+    // Video feed error handling
+    videoStream.addEventListener('error', handleVideoError);
+    videoStream.addEventListener('load', handleVideoLoad);
+
+    function handleVideoError() {
+      console.error('Video feed error');
+      videoError.style.display = 'block';
+      showAlert('Camera feed error. Please check camera permissions and try again.', 'danger');
+    }
+
+    function handleVideoLoad() {
+      console.log('Video feed loaded successfully');
+      videoError.style.display = 'none';
+    }
+
+    function retryVideoFeed() {
+      const timestamp = new Date().getTime();
+      videoStream.src = `/video_feed_live_entry?t=${timestamp}&source=${selectedCamera}`;
+      videoError.style.display = 'none';
+    }
+
+    // Initialize UI
+    updateUI();
+    
+    // Clean up on page unload
+    window.addEventListener('beforeunload', () => {
+      if (isDetecting) {
+        stopDetection();
+      }
+    });
+  </script>
+</body>
+</html>
