@@ -11,7 +11,4 @@ paddleocr==2.7.0.3
 paddlepaddle==2.6.1
 qrcode==7.4.2
 Pillow==10.0.1
-# Payment gateway libraries (uncomment as needed)
-# razorpay==1.4.2
-# paytm==1.0.0
-# requests==2.31.0
+

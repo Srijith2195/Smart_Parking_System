@@ -47,7 +47,9 @@ try:
         get_history as get_history_mongo,
         ensure_slots_seeded as ensure_slots_seeded_mongo,
         list_slots as list_slots_mongo,
-        reserve_specific_slot as reserve_specific_slot_mongo
+        reserve_specific_slot as reserve_specific_slot_mongo,
+        get_event_by_id as get_event_by_id_mongo,
+        mark_payment_as_paid as mark_payment_as_paid_mongo
     )
     print("✅ MongoDB handler functions imported successfully")
 except ImportError as e:
@@ -130,6 +132,20 @@ def reserve_specific_slot(plate_number: str, vehicle_type: str, slot_number: str
         return reserve_specific_slot_mongo(plate_number, vehicle_type, slot_number)
     except Exception as e:
         raise RuntimeError(f"❌ MongoDB slot reservation failed: {e}")
+
+def get_event_by_id(event_id: str):
+    """Get specific parking event - MongoDB ONLY"""
+    try:
+        return get_event_by_id_mongo(event_id)
+    except Exception as e:
+        raise RuntimeError(f"❌ MongoDB get event failed: {e}")
+
+def mark_payment_as_paid(token_id: str):
+    """Mark payment as paid - MongoDB ONLY"""
+    try:
+        return mark_payment_as_paid_mongo(token_id)
+    except Exception as e:
+        raise RuntimeError(f"❌ MongoDB update payment failed: {e}")
 
 # Additional helper functions
 def get_slots() -> Dict[str, Any]:

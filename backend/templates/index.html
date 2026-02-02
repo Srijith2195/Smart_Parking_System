@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Smart Parking System</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <style>
     :root {
       --primary: #2563eb;
@@ -28,54 +30,58 @@
       --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
       --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
     }
-    
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    
-    body { 
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
       font-family: 'Inter', sans-serif;
       background: var(--gray-50);
       min-height: 100vh;
       color: var(--dark);
       line-height: 1.5;
     }
-    
-    .container { 
-      max-width: 1400px; 
-      margin: 0 auto; 
-      padding: 20px; 
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
     }
-    
+
     /* Enhanced Header */
-    .header { 
-      text-align: center; 
-      margin-bottom: 30px; 
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
       padding: 40px 30px;
       background: var(--light);
       border-radius: 16px;
       box-shadow: var(--shadow);
       border: 1px solid var(--gray-200);
     }
-    
-    .header h1 { 
-      font-size: 2.5rem; 
+
+    .header h1 {
+      font-size: 2.5rem;
       font-weight: 700;
       margin-bottom: 12px;
       color: var(--dark);
     }
-    
-    .header p { 
-      color: var(--gray-600); 
-      font-size: 1.1rem; 
+
+    .header p {
+      color: var(--gray-600);
+      font-size: 1.1rem;
       margin-bottom: 25px;
     }
-    
+
     .nav-buttons {
       display: flex;
       justify-content: center;
       gap: 15px;
       flex-wrap: wrap;
     }
-    
+
     .nav-btn {
       background: var(--primary);
       color: white;
@@ -90,45 +96,45 @@
       box-shadow: var(--shadow);
       font-size: 0.95rem;
     }
-    
+
     .nav-btn:hover {
       background: #1d4ed8;
       transform: translateY(-1px);
       box-shadow: var(--shadow-md);
     }
-    
+
     .nav-btn.secondary {
       background: var(--secondary);
     }
-    
+
     .nav-btn.secondary:hover {
       background: #047857;
     }
-    
+
     /* Dashboard */
-    .dashboard { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
-      gap: 20px; 
-      margin-bottom: 30px; 
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
     }
-    
-    .stats-card { 
+
+    .stats-card {
       background: var(--light);
-      padding: 24px; 
-      border-radius: 12px; 
+      padding: 24px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
       transition: all 0.2s ease;
       border: 1px solid var(--gray-200);
     }
-    
+
     .stats-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
-    
-    .stats-card h3 { 
-      color: var(--dark); 
+
+    .stats-card h3 {
+      color: var(--dark);
       margin-bottom: 20px;
       font-size: 1.2rem;
       font-weight: 600;
@@ -136,45 +142,45 @@
       align-items: center;
       gap: 10px;
     }
-    
-    .stat { 
-      display: flex; 
-      justify-content: space-between; 
-      margin: 16px 0; 
+
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      margin: 16px 0;
       padding: 12px 0;
       border-bottom: 1px solid var(--gray-100);
     }
-    
-    .stat-value { 
-      font-weight: 600; 
-      font-size: 1.1rem; 
+
+    .stat-value {
+      font-weight: 600;
+      font-size: 1.1rem;
       color: var(--primary);
     }
-    
+
     /* Main Content */
-    .main-content { 
-      display: grid; 
-      grid-template-columns: 1fr 1fr; 
-      gap: 24px; 
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
     }
-    
-    .section { 
+
+    .section {
       background: var(--light);
-      padding: 28px; 
-      border-radius: 12px; 
+      padding: 28px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
       margin-bottom: 20px;
       transition: all 0.2s ease;
       border: 1px solid var(--gray-200);
     }
-    
+
     .section:hover {
       box-shadow: var(--shadow-md);
     }
-    
-    .section h3 { 
-      color: var(--dark); 
-      margin-bottom: 20px; 
+
+    .section h3 {
+      color: var(--dark);
+      margin-bottom: 20px;
       font-size: 1.3rem;
       font-weight: 600;
       display: flex;
@@ -183,46 +189,50 @@
       padding-bottom: 12px;
       border-bottom: 1px solid var(--gray-200);
     }
-    
+
     /* Forms */
-    .form-group { margin: 20px 0; }
-    
-    .form-group label { 
-      display: block; 
-      margin-bottom: 8px; 
-      color: var(--dark); 
-      font-weight: 500; 
+    .form-group {
+      margin: 20px 0;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--dark);
+      font-weight: 500;
       display: flex;
       align-items: center;
       gap: 6px;
       font-size: 0.95rem;
     }
-    
-    .form-group input, .form-group select { 
-      width: 100%; 
-      padding: 12px 16px; 
-      border: 1px solid var(--gray-300); 
-      border-radius: 8px; 
-      font-size: 14px; 
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--gray-300);
+      border-radius: 8px;
+      font-size: 14px;
       transition: all 0.2s ease;
       background: var(--light);
     }
-    
-    .form-group input:focus, .form-group select:focus { 
-      outline: none; 
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-light);
     }
-    
-    .btn { 
+
+    .btn {
       background: var(--primary);
-      color: white; 
-      border: none; 
-      padding: 12px 24px; 
-      border-radius: 8px; 
-      cursor: pointer; 
-      font-size: 14px; 
-      font-weight: 600; 
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
       transition: all 0.2s ease;
       width: 100%;
       display: flex;
@@ -231,26 +241,26 @@
       gap: 8px;
       box-shadow: var(--shadow);
     }
-    
-    .btn:hover { 
+
+    .btn:hover {
       background: #1d4ed8;
       transform: translateY(-1px);
       box-shadow: var(--shadow-md);
     }
-    
-    .btn-danger { 
+
+    .btn-danger {
       background: var(--danger);
     }
-    
+
     .btn-danger:hover {
       background: #b91c1c;
     }
-    
+
     /* Alerts */
-    .alert { 
-      padding: 16px 20px; 
-      margin: 16px 0; 
-      border-radius: 8px; 
+    .alert {
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-radius: 8px;
       font-weight: 500;
       display: flex;
       align-items: flex-start;
@@ -258,100 +268,112 @@
       animation: slideIn 0.3s ease;
       font-size: 0.95rem;
     }
-    
+
     @keyframes slideIn {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-    
-    .alert-warning { 
-      background: var(--warning-light); 
-      color: var(--warning); 
-      border: 1px solid var(--warning); 
+
+    .alert-warning {
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 1px solid var(--warning);
     }
-    
-    .alert-success { 
-      background: var(--secondary-light); 
-      color: var(--secondary); 
-      border: 1px solid var(--secondary); 
+
+    .alert-success {
+      background: var(--secondary-light);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
     }
-    
-    .alert-info { 
-      background: var(--primary-light); 
-      color: var(--primary); 
-      border: 1px solid var(--primary); 
+
+    .alert-info {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary);
     }
-    
+
     /* Slots */
-    .slots-grid { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); 
-      gap: 12px; 
-      margin-top: 16px; 
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
     }
-    
-    .slot { 
-      padding: 14px 10px; 
-      text-align: center; 
-      border-radius: 8px; 
-      font-weight: 600; 
+
+    .slot {
+      padding: 14px 10px;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: 600;
       transition: all 0.2s ease;
       cursor: pointer;
       border: 1px solid;
       font-size: 0.9rem;
     }
-    
-    .slot.available { 
+
+    .slot.available {
       background: var(--secondary-light);
-      color: var(--secondary); 
+      color: var(--secondary);
       border-color: var(--secondary);
     }
-    
-    .slot.occupied { 
+
+    .slot.occupied {
       background: var(--danger-light);
-      color: var(--danger); 
+      color: var(--danger);
       border-color: var(--danger);
     }
-    
-    .slot:hover { 
-      transform: translateY(-1px); 
+
+    .slot:hover {
+      transform: translateY(-1px);
     }
-    
+
     /* Slot Selection */
-    .slot-selection { margin: 16px 0; }
-    
-    .slot-selection label { 
-      display: flex; 
-      align-items: center; 
-      margin: 8px 0; 
+    .slot-selection {
+      margin: 16px 0;
+    }
+
+    .slot-selection label {
+      display: flex;
+      align-items: center;
+      margin: 8px 0;
       cursor: pointer;
       padding: 8px;
       border-radius: 6px;
       transition: all 0.2s ease;
     }
-    
+
     .slot-selection label:hover {
       background: var(--gray-50);
     }
-    
-    .slot-selection input[type="radio"] { 
-      margin-right: 12px; 
+
+    .slot-selection input[type="radio"] {
+      margin-right: 12px;
       transform: scale(1.2);
       accent-color: var(--primary);
     }
-    
-    .slot-selection input[type="radio"]:checked + .slot { 
+
+    .slot-selection input[type="radio"]:checked+.slot {
       background: var(--primary-light);
-      color: var(--primary); 
+      color: var(--primary);
       border-color: var(--primary);
     }
-    
+
     /* Results */
-    .result { text-align: center; margin-top: 20px; }
-    
-    .bill { 
-      font-size: 1.5rem; 
-      font-weight: 700; 
+    .result {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .bill {
+      font-size: 1.5rem;
+      font-weight: 700;
       color: var(--secondary);
       margin: 16px 0;
       padding: 16px;
@@ -359,33 +381,66 @@
       border-radius: 8px;
       border: 1px solid var(--secondary);
     }
-    
-    .plate-image { 
-      margin-top: 16px; 
-      max-width: 280px; 
-      border: 2px solid var(--primary); 
+
+    .plate-image {
+      margin-top: 16px;
+      max-width: 280px;
+      border: 2px solid var(--primary);
       border-radius: 8px;
       box-shadow: var(--shadow);
     }
-    
+
     /* Responsive */
     @media (max-width: 1024px) {
-      .main-content { grid-template-columns: 1fr; }
-      .dashboard { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
     }
-    
+
     @media (max-width: 768px) {
-      .container { padding: 15px; }
-      .header { padding: 30px 20px; }
-      .header h1 { font-size: 2rem; }
-      .nav-buttons { flex-direction: column; align-items: center; }
-      .nav-btn { width: 100%; max-width: 280px; justify-content: center; }
-      .dashboard { grid-template-columns: 1fr; }
-      .section { padding: 20px 16px; }
-      .slots-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 10px; }
+      .container {
+        padding: 15px;
+      }
+
+      .header {
+        padding: 30px 20px;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .nav-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-btn {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+      }
+
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 20px 16px;
+      }
+
+      .slots-grid {
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+        gap: 10px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <div class="header">
@@ -406,19 +461,19 @@
       <div class="stats-card">
         <h3><i class="fas fa-chart-bar"></i> Parking Status</h3>
         {% if slots %}
-          {% for slot_type, total, available in slots %}
-            <div class="stat">
-              <span>{{ slot_type }}s:</span>
-              <span class="stat-value">{{ available }}/{{ total }} available</span>
-            </div>
-          {% endfor %}
+        {% for slot in slots %}
+        <div class="stat">
+          <span>{{ slot._id|capitalize }}s:</span>
+          <span class="stat-value">{{ slot.available or 0 }}/{{ slot.total }} available</span>
+        </div>
+        {% endfor %}
         {% endif %}
         <div class="stat">
           <span>Total Vehicles:</span>
           <span class="stat-value">{{ current_vehicles or 0 }}</span>
         </div>
       </div>
-      
+
       <div class="stats-card">
         <h3><i class="fas fa-rupee-sign"></i> ₹ Pricing</h3>
         <div class="stat">
@@ -438,7 +493,7 @@
           <span class="stat-value">1 hour</span>
         </div>
       </div>
-      
+
       <div class="stats-card">
         <h3><i class="fas fa-clock"></i> Support</h3>
         <div class="stat">
@@ -474,79 +529,81 @@
               <i class="fas fa-search"></i> Find Available Slot & Park
             </button>
           </form>
-          
+
           {% if booking_success %}
-            <div class="alert alert-success">
-              <i class="fas fa-check-circle"></i>
-              <div>
-                <strong>Vehicle Parked Successfully!</strong><br>
-                <strong>Token ID:</strong> {{ token_id }}<br>
-                <strong>Slot:</strong> {{ slot_number }}<br>
-                <strong>Vehicle:</strong> {{ plate_number }} ({{ vehicle_type }})<br>
-                <strong>Entry Time:</strong> {{ entry_time }}
-              </div>
+          <div class="alert alert-success">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <strong>Vehicle Parked Successfully!</strong><br>
+              <strong>Token ID:</strong> {{ token_id }}<br>
+              <strong>Slot:</strong> {{ slot_number }}<br>
+              <strong>Vehicle:</strong> {{ plate_number }} ({{ vehicle_type }})<br>
+              <strong>Entry Time:</strong> {{ entry_time }}
             </div>
+          </div>
           {% endif %}
 
           {% if plate_detected %}
-            <div class="alert alert-info">
-              <i class="fas fa-info-circle"></i>
-              <div>
-                <h4>Detected Information:</h4>
-                <p><strong>License Plate:</strong> {{ plate_number }}</p>
-                <p><strong>Vehicle Type:</strong> {{ vehicle_type }}</p>
-                
-                {% if plate_image %}
-                  <img src="{{ url_for('static', filename='cropped/' + plate_image) }}" alt="Detected License Plate" style="max-width: 200px; border: 1px solid var(--gray-300); border-radius: 6px; margin: 8px 0;">
+          <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i>
+            <div>
+              <h4>Detected Information:</h4>
+              <p><strong>License Plate:</strong> {{ plate_number }}</p>
+              <p><strong>Vehicle Type:</strong> {{ vehicle_type }}</p>
+
+              {% if plate_image %}
+              <img src="{{ url_for('static', filename='cropped/' + plate_image) }}" alt="Detected License Plate"
+                style="max-width: 200px; border: 1px solid var(--gray-300); border-radius: 6px; margin: 8px 0;">
+              {% endif %}
+
+              <h5 style="margin-top: 12px;">Select Your Parking Slot:</h5>
+              <p style="color: var(--gray-600); font-size: 0.9rem; margin: 8px 0;">
+                {% if vehicle_type.lower() in ['motorcycle', 'scooter', 'bike'] %}
+                Compact slot (₹10/hour) selected for {{ vehicle_type }}
+                {% elif vehicle_type.lower() in ['car', 'suv', 'sedan', 'hatchback'] %}
+                Standard slot (₹30/hour) selected for {{ vehicle_type }}
+                {% elif vehicle_type.lower() in ['truck', 'van', 'bus'] %}
+                Large slot (₹50/hour) selected for {{ vehicle_type }}
+                {% else %}
+                Standard slot (₹30/hour) selected for {{ vehicle_type }}
                 {% endif %}
-                
-                <h5 style="margin-top: 12px;">Select Your Parking Slot:</h5>
-                <p style="color: var(--gray-600); font-size: 0.9rem; margin: 8px 0;">
-                  {% if vehicle_type.lower() in ['motorcycle', 'scooter', 'bike'] %}
-                    Compact slot (₹10/hour) selected for {{ vehicle_type }}
-                  {% elif vehicle_type.lower() in ['car', 'suv', 'sedan', 'hatchback'] %}
-                    Standard slot (₹30/hour) selected for {{ vehicle_type }}
-                  {% elif vehicle_type.lower() in ['truck', 'van', 'bus'] %}
-                    Large slot (₹50/hour) selected for {{ vehicle_type }}
-                  {% else %}
-                    Standard slot (₹30/hour) selected for {{ vehicle_type }}
-                  {% endif %}
-                </p>
-                <form action="/confirm_booking" method="post">
-                  <input type="hidden" name="plate_number" value="{{ plate_number }}">
-                  <input type="hidden" name="vehicle_type" value="{{ vehicle_type }}">
-                  
-                  <div class="slot-selection">
-                    {% for item in available_slots %}
-                      <label>
-                        <input type="radio" name="slot_id" value="{{ item.slot_number }}" required>
-                        <span class="slot available">{{ item.slot_number }}</span>
-                        <span style="margin-left: 8px; color: var(--gray-600); font-size: 0.85rem;">
-                          {% if item.slot_type == 'COMPACT' %}₹10/hr{% elif item.slot_type == 'STANDARD' %}₹30/hr{% elif item.slot_type == 'LARGE' %}₹50/hr{% else %}₹30/hr{% endif %}
-                        </span>
-                      </label>
-                    {% endfor %}
-                  </div>
-                  
-                  {% if not available_slots %}
-                    <div class="alert alert-warning">
-                      <i class="fas fa-exclamation-triangle"></i>
-                      No available {{ vehicle_type|lower }} slots at the moment. Please try again later.
-                    </div>
-                  {% else %}
-                    <button type="submit" class="btn">
-                      <i class="fas fa-parking"></i> Park Here
-                    </button>
-                  {% endif %}
-                </form>
-              </div>
+              </p>
+              <form action="/confirm_booking" method="post">
+                <input type="hidden" name="plate_number" value="{{ plate_number }}">
+                <input type="hidden" name="vehicle_type" value="{{ vehicle_type }}">
+
+                <div class="slot-selection">
+                  {% for item in available_slots %}
+                  <label>
+                    <input type="radio" name="slot_id" value="{{ item.slot_number }}" required>
+                    <span class="slot available">{{ item.slot_number }}</span>
+                    <span style="margin-left: 8px; color: var(--gray-600); font-size: 0.85rem;">
+                      {% if item.slot_type == 'COMPACT' %}₹10/hr{% elif item.slot_type == 'STANDARD' %}₹30/hr{% elif
+                      item.slot_type == 'LARGE' %}₹50/hr{% else %}₹30/hr{% endif %}
+                    </span>
+                  </label>
+                  {% endfor %}
+                </div>
+
+                {% if not available_slots %}
+                <div class="alert alert-warning">
+                  <i class="fas fa-exclamation-triangle"></i>
+                  No available {{ vehicle_type|lower }} slots at the moment. Please try again later.
+                </div>
+                {% else %}
+                <button type="submit" class="btn">
+                  <i class="fas fa-parking"></i> Park Here
+                </button>
+                {% endif %}
+              </form>
             </div>
+          </div>
           {% endif %}
 
           {% if booking_error or warning %}
-            <div class="alert alert-warning">
-              <i class="fas fa-exclamation-triangle"></i> {{ booking_error or warning }}
-            </div>
+          <div class="alert alert-warning">
+            <i class="fas fa-exclamation-triangle"></i> {{ booking_error or warning }}
+          </div>
           {% endif %}
         </div>
 
@@ -572,58 +629,58 @@
           <h3><i class="fas fa-th-large"></i> Live Slot Status</h3>
           <div id="slots-container">
             {% if all_slots %}
-              <!-- Compact Slots -->
-              <div style="margin-bottom: 20px;">
-                <h4 style="color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                  <i class="fas fa-motorcycle"></i> Compact Slots (₹10/hour)
-                </h4>
-                <div class="slots-grid">
-                  {% for slot in all_slots %}
-                    {% if slot.slot_type == 'COMPACT' %}
-                      <div class="slot {{ 'available' if slot.is_available else 'occupied' }}" 
-                           title="{{ 'Available' if slot.is_available else 'Occupied by ' + (slot.current_vehicle or 'Unknown') }} (₹10/hour)">
-                        {{ slot.slot_number }}
-                      </div>
-                    {% endif %}
-                  {% endfor %}
+            <!-- Compact Slots -->
+            <div style="margin-bottom: 20px;">
+              <h4 style="color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-motorcycle"></i> Compact Slots (₹10/hour)
+              </h4>
+              <div class="slots-grid">
+                {% for slot in all_slots %}
+                {% if slot.slot_type == 'COMPACT' %}
+                <div class="slot {{ 'available' if slot.is_available else 'occupied' }}"
+                  title="{{ 'Available' if slot.is_available else 'Occupied by ' + (slot.current_vehicle or 'Unknown') }} (₹10/hour)">
+                  {{ slot.slot_number }}
                 </div>
+                {% endif %}
+                {% endfor %}
               </div>
-              
-              <!-- Standard Slots -->
-              <div style="margin-bottom: 20px;">
-                <h4 style="color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                  <i class="fas fa-car"></i> Standard Slots (₹30/hour)
-                </h4>
-                <div class="slots-grid">
-                  {% for slot in all_slots %}
-                    {% if slot.slot_type == 'STANDARD' %}
-                      <div class="slot {{ 'available' if slot.is_available else 'occupied' }}" 
-                           title="{{ 'Available' if slot.is_available else 'Occupied by ' + (slot.current_vehicle or 'Unknown') }} (₹30/hour)">
-                        {{ slot.slot_number }}
-                      </div>
-                    {% endif %}
-                  {% endfor %}
+            </div>
+
+            <!-- Standard Slots -->
+            <div style="margin-bottom: 20px;">
+              <h4 style="color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-car"></i> Standard Slots (₹30/hour)
+              </h4>
+              <div class="slots-grid">
+                {% for slot in all_slots %}
+                {% if slot.slot_type == 'STANDARD' %}
+                <div class="slot {{ 'available' if slot.is_available else 'occupied' }}"
+                  title="{{ 'Available' if slot.is_available else 'Occupied by ' + (slot.current_vehicle or 'Unknown') }} (₹30/hour)">
+                  {{ slot.slot_number }}
                 </div>
+                {% endif %}
+                {% endfor %}
               </div>
-              
-              <!-- Large Slots -->
-              <div>
-                <h4 style="color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                  <i class="fas fa-truck"></i> Large Slots (₹50/hour)
-                </h4>
-                <div class="slots-grid">
-                  {% for slot in all_slots %}
-                    {% if slot.slot_type == 'LARGE' %}
-                      <div class="slot {{ 'available' if slot.is_available else 'occupied' }}" 
-                           title="{{ 'Available' if slot.is_available else 'Occupied by ' + (slot.current_vehicle or 'Unknown') }} (₹50/hour)">
-                        {{ slot.slot_number }}
-                      </div>
-                    {% endif %}
-                  {% endfor %}
+            </div>
+
+            <!-- Large Slots -->
+            <div>
+              <h4 style="color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-truck"></i> Large Slots (₹50/hour)
+              </h4>
+              <div class="slots-grid">
+                {% for slot in all_slots %}
+                {% if slot.slot_type == 'LARGE' %}
+                <div class="slot {{ 'available' if slot.is_available else 'occupied' }}"
+                  title="{{ 'Available' if slot.is_available else 'Occupied by ' + (slot.current_vehicle or 'Unknown') }} (₹50/hour)">
+                  {{ slot.slot_number }}
                 </div>
+                {% endif %}
+                {% endfor %}
               </div>
+            </div>
             {% else %}
-              <p>Loading slot status...</p>
+            <p>Loading slot status...</p>
             {% endif %}
           </div>
         </div>
@@ -632,55 +689,176 @@
 
     <!-- Results Section -->
     {% if plate_number %}
-      <div class="section" style="margin-top: 24px;">
-        <h3><i class="fas fa-clipboard-list"></i> Processing Results</h3>
-        <div class="result">
-          <h4>Detected Plate: <strong>{{ plate_number }}</strong></h4>
+    <div class="section" style="margin-top: 24px;">
+      <h3><i class="fas fa-clipboard-list"></i> Processing Results</h3>
+      <div class="result">
+        <h4>Detected Plate: <strong>{{ plate_number }}</strong></h4>
 
-          {% if warning %}
-            <div class="alert alert-warning">
-              <i class="fas fa-exclamation-triangle"></i> {{ warning }}
-            </div>
-          {% else %}
-            {% if action == "entry" %}
-              <div class="alert alert-success">
-                <i class="fas fa-check-circle"></i>
-                <div>
-                  <strong>Vehicle Entry Successful!</strong><br>
-                  <strong>Token ID:</strong> {{ token_id }}<br>
-                  <strong>Slot Assigned:</strong> {{ slot_id }}<br>
-                  <strong>Vehicle Type:</strong> {{ vehicle_type }}<br>
-                  {% if pricing_info %}
-                    <strong>Pricing:</strong> {{ pricing_info }}<br>
-                  {% endif %}
-                </div>
-              </div>
-            {% elif action == "exit" %}
-              <div class="alert alert-success">
-                <i class="fas fa-door-open"></i>
-                <div>
-                  <strong>Vehicle Exit Successful!</strong><br>
-                  <strong>Token ID:</strong> {{ token_id }}<br>
-                  <strong>Slot Released:</strong> {{ slot_id }}
-                </div>
-              </div>
-              <div class="bill">
-                <i class="fas fa-rupee-sign"></i> Total Bill: ₹{{ "%.2f"|format(bill) }}
-              </div>
-            {% endif %}
-          {% endif %}
-
-          {% if plate_image %}
-            <img src="{{ url_for('static', filename='cropped/' + plate_image) }}" alt="Detected License Plate" class="plate-image">
-          {% endif %}
+        {% if warning %}
+        <div class="alert alert-warning">
+          <i class="fas fa-exclamation-triangle"></i> {{ warning }}
         </div>
+        {% else %}
+        {% if action == "entry" %}
+        <div class="alert alert-success">
+          <i class="fas fa-check-circle"></i>
+          <div>
+            <strong>Vehicle Entry Successful!</strong><br>
+            <strong>Token ID:</strong> {{ token_id }}<br>
+            <strong>Slot Assigned:</strong> {{ slot_id }}<br>
+            <strong>Vehicle Type:</strong> {{ vehicle_type }}<br>
+            {% if pricing_info %}
+            <strong>Pricing:</strong> {{ pricing_info }}<br>
+            {% endif %}
+          </div>
+        </div>
+        {% elif action == "exit" %}
+        <div class="alert alert-success">
+          <i class="fas fa-door-open"></i>
+          <div>
+            <strong>Vehicle Exit Successful!</strong><br>
+            <strong>Token ID:</strong> {{ token_id }}<br>
+            <strong>Slot Released:</strong> {{ slot_id }}
+          </div>
+        </div>
+        <div class="bill">
+          <i class="fas fa-rupee-sign"></i> Total Bill: ₹{{ "%.2f"|format(bill) }}
+        </div>
+        {% if qr_code %}
+        <div style="text-align: center; margin-top: 20px;">
+          <h4>Scan to Pay</h4>
+          <img src="{{ url_for('static', filename='uploads/' + qr_code) }}" alt="Payment QR Code"
+            style="max-width: 200px; border: 1px solid var(--gray-300); border-radius: 8px; margin-bottom: 15px;">
+
+          <!-- Payment Confirmation Step -->
+          <!-- Auto-Verification UI -->
+          <div id="payment-status-area"
+            style="margin-top: 20px; max-width: 320px; margin-left: auto; margin-right: auto; padding: 15px; border-radius: 12px; background: #f8fafc; border: 1px dashed var(--gray-300);">
+            <div id="status-waiting">
+              <div style="font-size: 2rem; margin-bottom: 10px; color: var(--primary);">
+                <i class="fas fa-circle-notch fa-spin"></i>
+              </div>
+              <h5 style="margin: 0 0 5px 0;">Waiting for Payment...</h5>
+              <p style="font-size: 0.85rem; color: var(--gray-600); margin: 0 0 15px 0;">Please pay via QR Code. System
+                is
+                checking status.</p>
+
+              <!-- Simulation Button (Visible for Demo) -->
+              <button id="sim-btn" onclick="simulateBankCallback()" class="btn"
+                style="font-size: 0.85rem; padding: 8px 12px; background: #e2e8f0; color: #475569; border: none; display: inline-flex; width: auto; margin-top: 10px;">
+                <i class="fas fa-check-double" style="margin-right: 6px;"></i> I Have Paid (Demo Mode)
+              </button>
+            </div>
+
+            <div id="status-success" style="display: none;">
+              <div
+                style="font-size: 2.5rem; margin-bottom: 10px; color: var(--success); animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <h5 style="color: var(--success); margin: 0 0 5px 0;">Payment Received!</h5>
+              <p style="font-size: 0.85rem; color: var(--gray-600); margin: 0 0 15px 0;">Generating receipt...</p>
+
+              <a href="/receipt/{{ token_id }}" class="btn btn-success" target="_blank"
+                style="background-color: var(--secondary); text-decoration: none; display: inline-flex; width: 100%; justify-content: center; padding: 12px;">
+                <i class="fas fa-file-invoice" style="margin-right: 8px;"></i> View Receipt
+              </a>
+            </div>
+          </div>
+
+          <style>
+            @keyframes popIn {
+              from {
+                transform: scale(0);
+                opacity: 0;
+              }
+
+              to {
+                transform: scale(1);
+                opacity: 1;
+              }
+            }
+          </style>
+
+          <script>
+            // Auto-polling script
+            document.addEventListener('DOMContentLoaded', function () {
+              const tokenId = "{{ token_id }}";
+              const checkInterval = 2000; // Check every 2 seconds
+              let attempts = 0;
+
+              function checkStatus() {
+                fetch(`/check_payment/${tokenId}`)
+                  .then(response => response.json())
+                  .then(data => {
+                    if (data.paid) {
+                      // Payment confirmed
+                      document.getElementById('status-waiting').style.display = 'none';
+                      document.getElementById('status-success').style.display = 'block';
+                    } else {
+                      // Continue polling
+                      if (attempts < 60) { // Timeout after 120s
+                        attempts++;
+                        setTimeout(checkStatus, checkInterval);
+                      }
+                    }
+                  })
+                  .catch(err => {
+                    console.error("Poll error:", err);
+                    // Retry anyway
+                    setTimeout(checkStatus, checkInterval);
+                  });
+              }
+
+              // Start polling immediately
+              checkStatus();
+            });
+
+            // Developer function to simulate payment
+            function simulateBankCallback() {
+              const tokenId = "{{ token_id }}";
+              const btn = document.getElementById('sim-btn');
+              const originalText = btn.innerHTML;
+
+              btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+              btn.disabled = true;
+
+              fetch(`/simulate_payment/${tokenId}`, { method: 'POST' })
+                .then(r => r.json())
+                .then(d => {
+                  if (d.success) {
+                    btn.innerHTML = '<i class="fas fa-check"></i> Done';
+                    // The polling loop will pick it up
+                  } else {
+                    btn.innerHTML = 'Error';
+                    alert('Simulation failed: ' + d.message);
+                    btn.disabled = false;
+                  }
+                })
+                .catch(e => {
+                  btn.innerHTML = 'Error';
+                  alert('Network error');
+                  btn.disabled = false;
+                });
+            }
+          </script>
+        </div>
+
+        {% endif %}
+        {% endif %}
+        {% endif %}
+
+        {% if plate_image %}
+        <img src="{{ url_for('static', filename='cropped/' + plate_image) }}" alt="Detected License Plate"
+          class="plate-image">
+        {% endif %}
       </div>
+    </div>
     {% endif %}
 
     {% if warning and not plate_number %}
-      <div class="alert alert-warning">
-        <i class="fas fa-exclamation-triangle"></i> {{ warning }}
-      </div>
+    <div class="alert alert-warning">
+      <i class="fas fa-exclamation-triangle"></i> {{ warning }}
+    </div>
     {% endif %}
   </div>
 
@@ -693,20 +871,20 @@
           if (data.status === 'success' && data.slots) {
             const container = document.getElementById('slots-container');
             if (!container) return;
-            
+
             container.innerHTML = '';
-            
+
             // Group slots by size category
             const compactSlots = data.slots.filter(slot => slot.slot_type === 'COMPACT');
             const standardSlots = data.slots.filter(slot => slot.slot_type === 'STANDARD');
             const largeSlots = data.slots.filter(slot => slot.slot_type === 'LARGE');
-            
+
             // Compact slots (Motorcycles, Scooters)
             if (compactSlots.length > 0) {
               const compactSection = document.createElement('div');
               compactSection.style.marginBottom = '16px';
               compactSection.innerHTML = '<h4 style="color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-motorcycle"></i> Compact Slots (₹10/hour)</h4>';
-              
+
               const compactContainer = document.createElement('div');
               compactContainer.className = 'slots-grid';
               compactSlots.forEach(slot => {
@@ -719,13 +897,13 @@
               compactSection.appendChild(compactContainer);
               container.appendChild(compactSection);
             }
-            
+
             // Standard slots (Cars, SUVs)
             if (standardSlots.length > 0) {
               const standardSection = document.createElement('div');
               standardSection.style.marginBottom = '16px';
               standardSection.innerHTML = '<h4 style="color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-car"></i> Standard Slots (₹30/hour)</h4>';
-              
+
               const standardContainer = document.createElement('div');
               standardContainer.className = 'slots-grid';
               standardSlots.forEach(slot => {
@@ -738,12 +916,12 @@
               standardSection.appendChild(standardContainer);
               container.appendChild(standardSection);
             }
-            
+
             // Large slots (Trucks, Vans)
             if (largeSlots.length > 0) {
               const largeSection = document.createElement('div');
               largeSection.innerHTML = '<h4 style="color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="fas fa-truck"></i> Large Slots (₹50/hour)</h4>';
-              
+
               const largeContainer = document.createElement('div');
               largeContainer.className = 'slots-grid';
               largeSlots.forEach(slot => {
@@ -766,19 +944,19 @@
           }
         });
     }
-    
+
     // Form loading states
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       const forms = document.querySelectorAll('form');
       forms.forEach(form => {
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', function (e) {
           const fileInput = form.querySelector('input[type="file"]');
           if (fileInput && !fileInput.files.length) {
             e.preventDefault();
             alert('Please select a file to upload.');
             return false;
           }
-          
+
           const submitBtn = form.querySelector('.btn');
           if (submitBtn) {
             submitBtn.classList.add('loading');
@@ -786,11 +964,12 @@
           }
         });
       });
-      
+
       updateSlots();
     });
-    
+
     setInterval(updateSlots, 5000);
   </script>
 </body>
+
 </html>

@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
+  <style>
     :root {
       --primary: #2563eb;
       --primary-light: #dbeafe;
@@ -45,37 +45,15 @@
       padding: 20px; 
     }
     
-    .header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-  padding: 10px 0 20px;
-}
-
-.header-title {
-  text-align: left;
-}
-
-.header h1 {
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-  color: var(--dark);
-}
-
-.header p {
-  color: var(--gray-600);
-  font-size: 0.95rem;
-  margin: 0;
-}
-@media (max-width: 768px) {
-  .header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-}
+    .header { 
+      text-align: center; 
+      margin-bottom: 30px; 
+      padding: 30px;
+      background: var(--light);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--gray-200);
+    }
     
     .header h1 { 
       font-size: 2rem; 
@@ -254,180 +232,69 @@
   </style>
 </head>
 <body>
-{% block content %}
-<div class="container">
-  <div class="header">
-  <div class="header-title">
-    <h1>💳 QR Payment</h1>
-    <p>Complete your parking payment using UPI</p>
-  </div>
-  <a href="{{ url_for('index') }}" class="nav-btn">
-    <i class="fas fa-arrow-left"></i> Back to Home
-  </a>
-</div>
-
-  <div class="payment-card">
-    <h2><i class="fas fa-receipt"></i> Parking Bill</h2>
-    
-    <div class="vehicle-info">
-      <p><strong>Plate Number:</strong> <span>{{ plate_number }}</span></p>
-      <p><strong>Slot Number:</strong> <span>{{ slot_id }}</span></p>
-      <p><strong>Entry Time:</strong> <span>{{ entry_time }}</span></p>
-      <p><strong>Exit Time:</strong> <span>{{ exit_time }}</span></p>
-      <p><strong>Duration:</strong> <span>{{ duration }} minutes</span></p>
-      <p>
-        <strong>Mobile Number for SMS Receipt:</strong>
-        <input type="tel"
-               id="user_phone"
-               name="user_phone"
-               placeholder="10-digit mobile number"
-               style="padding:6px 8px; border-radius:6px; border:1px solid #ccc; width: 60%;">
-      </p>
+  <div class="container">
+    <div class="header">
+      <h1>💳 QR Payment</h1>
+      <p>Complete your parking payment using UPI</p>
+      <a href="/" class="nav-btn">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </a>
     </div>
 
-    <div class="bill-amount">
-      <i class="fas fa-rupee-sign"></i> {{ "%.2f"|format(bill_amount) }}
-    </div>
-
-    <div class="payment-instructions">
-      <h3><i class="fas fa-info-circle"></i> Payment Instructions</h3>
-      <ol>
-        <li>Open your UPI app (GPay, PhonePe, Paytm, etc.)</li>
-        <li>Scan the QR code below</li>
-        <li>The amount will be filled automatically: ₹{{ "%.2f"|format(bill_amount) }}</li>
-        <li>Complete the payment and wait for confirmation</li>
-      </ol>
-    </div>
-
-    <div class="qr-container">
-      <img
-        id="payment-qr"
-        class="qr-code"
-        src="{{ url_for(
-               'generate_qr',
-               upi_id=upi_id,
-               amount='%.2f'|format(bill_amount),
-               note='Parking fee for ' ~ plate_number
-             ) }}"
-        alt="UPI QR Code">
-      <input type="hidden" id="token_id" value="{{ token_id }}">
-    </div>
-
-    <p><strong>UPI ID:</strong> {{ upi_id }}</p>
-
-    <div class="payment-status payment-pending">
-      <span class="status-indicator"></span>
-      Payment Pending – Please scan the QR code to pay
-    </div>
-
-    <div style="margin-top: 20px;">
-      <button class="btn" onclick="initiateUPIPayment()">
-        <i class="fas fa-qrcode"></i> Pay with UPI
-      </button>
-      <button class="btn btn-secondary" onclick="window.print()">
-        <i class="fas fa-print"></i> Print Page
-      </button>
-      <button class="btn" onclick="regenerateQRCode()" style="background-color: #7e22ce;">
-        <i class="fas fa-sync-alt"></i> Regenerate QR
-      </button>
+    <div class="payment-card">
+      <h2><i class="fas fa-receipt"></i> Parking Bill</h2>
+      
+      <div class="vehicle-info">
+        <p><strong>Plate Number:</strong> <span>{{ plate_number }}</span></p>
+        <p><strong>Slot Number:</strong> <span>{{ slot_id }}</span></p>
+        <p><strong>Entry Time:</strong> <span>{{ entry_time }}</span></p>
+        <p><strong>Exit Time:</strong> <span>{{ exit_time }}</span></p>
+        <p><strong>Duration:</strong> <span>{{ duration }} hours</span></p>
+      </div>
+      
+      <div class="bill-amount">
+        <i class="fas fa-rupee-sign"></i> {{ "%.2f"|format(bill_amount) }}
+      </div>
+      
+      <div class="payment-instructions">
+        <h3><i class="fas fa-info-circle"></i> Payment Instructions</h3>
+        <ol>
+          <li>Open your UPI app (GPay, PhonePe, Paytm, etc.)</li>
+          <li>Scan the QR code below or use the UPI ID</li>
+          <li>Enter the exact amount: ₹{{ "%.2f"|format(bill_amount) }}</li>
+          <li>Complete the payment and wait for confirmation</li>
+        </ol>
+      </div>
+      
+      <div class="qr-container">
+        {% if qr_image %}
+          <img src="{{ url_for('static', filename='qr/' + qr_image) }}" alt="Payment QR Code" class="qr-code">
+        {% else %}
+          <img src="{{ url_for('generate_qr', upi_id=upi_id, amount=bill_amount, note='Parking fee for ' + plate_number) }}" 
+               alt="Payment QR Code" class="qr-code">
+        {% endif %}
+        <!-- Hidden input to pass token_id to JavaScript -->
+        <input type="hidden" id="token_id" value="{{ token_id }}">
+      </div>
+      
+      <p><strong>UPI ID:</strong> {{ upi_id }}</p>
+      
+      <div class="payment-status payment-pending">
+        <span class="status-indicator"></span> Payment Pending - Please scan the QR code to pay
+      </div>
+      
+      <div style="margin-top: 20px;">
+        <button class="btn" onclick="simulatePayment()">
+          <i class="fas fa-check-circle"></i> Simulate Payment Success
+        </button>
+        <button class="btn btn-secondary" onclick="window.print()">
+          <i class="fas fa-print"></i> Print Receipt
+        </button>
+      </div>
     </div>
   </div>
-</div>
-{% endblock %}
 
   <script>
-    // Function to regenerate QR code
-    function regenerateQRCode() {
-      const tokenId = document.getElementById('token_id').value;
-      const amount = "{{ bill_amount }}";
-      const plateNumber = "{{ plate_number }}";
-      
-      // Show processing status
-      const statusElement = document.querySelector('.payment-status');
-      statusElement.className = 'payment-status payment-pending';
-      statusElement.innerHTML = '<span class="status-indicator"></span> Regenerating QR code...';
-      
-      // Generate new QR code
-      const qrImage = document.getElementById('payment-qr');
-      const timestamp = new Date().getTime();
-      qrImage.src = `/generate_qr?upi_id={{ upi_id }}&amount=${amount}&note=Parking fee for ${plateNumber}&t=${timestamp}`;
-      
-      statusElement.innerHTML = '<span class="status-indicator"></span> QR code regenerated! Please scan the new QR code to pay.';
-    }
-    
-    // Function to initiate UPI payment
-    function initiateUPIPayment() {
-      const tokenId = document.getElementById('token_id').value;
-      const amount = "{{ bill_amount }}";
-      const plateNumber = "{{ plate_number }}";
-      
-      // Show processing status
-      const statusElement = document.querySelector('.payment-status');
-      statusElement.className = 'payment-status payment-pending';
-      statusElement.innerHTML = '<span class="status-indicator"></span> Initiating UPI payment...';
-      
-      // Send request to initiate payment
-      fetch('/initiate_upi_payment', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          token_id: tokenId,
-          amount: amount,
-          plate_number: plateNumber
-        })
-      })
-      .then(response => response.json())
-      .then(data => {
-        if (data.status === 'success') {
-          statusElement.innerHTML = '<span class="status-indicator"></span> Payment initiated! Please complete the payment in your UPI app.';
-          
-          // Start checking payment status
-          setTimeout(checkPaymentStatus, 3000);
-        } else {
-          statusElement.className = 'payment-status payment-pending';
-          statusElement.innerHTML = '<span class="status-indicator"></span> Error initiating payment: ' + data.message;
-        }
-      })
-      .catch(error => {
-        console.error('Error initiating payment:', error);
-        statusElement.className = 'payment-status payment-pending';
-        statusElement.innerHTML = '<span class="status-indicator"></span> Error initiating payment. Please try again.';
-      });
-    }
-    
-    // Function to check payment status
-    function checkPaymentStatus() {
-      
-      const tokenId = document.getElementById('token_id').value;
-      const userPhone = document.getElementById('user_phone').value || '';
-      
-      fetch(`/payment_status?token_id=${tokenId}`)
-        .then(response => response.json())
-        .then(data => {
-          const statusElement = document.querySelector('.payment-status');
-          
-          if (data.status === 'success') {
-            statusElement.className = 'payment-status payment-success';
-            statusElement.innerHTML = '<span class="status-indicator"></span> Payment Successful! Redirecting to receipt...';
-            
-            // Redirect to receipt page after 2 seconds
-            setTimeout(() => {
-              window.location.href = '/receipt';
-            }, 2000);
-          } else {
-            statusElement.className = 'payment-status payment-pending';
-            statusElement.innerHTML = '<span class="status-indicator"></span> Payment Failed: ' + data.message + '. Please try again.';
-          }
-        })
-        .catch(error => {
-          console.error('Error checking payment status:', error);
-          setTimeout(checkPaymentStatus, 5000); // Retry in 5 seconds on error
-        });
-    }
-    
-    // Function to simulate payment (for demo/testing)
     function simulatePayment() {
       // In a real implementation, this would be handled by a payment gateway
       // For demo purposes, we'll simulate a successful payment and redirect to receipt
@@ -435,19 +302,20 @@
       statusElement.className = 'payment-status payment-pending';
       statusElement.innerHTML = '<span class="status-indicator"></span> Processing payment...';
       
-      // Simulate payment processing delay
       setTimeout(() => {
         statusElement.className = 'payment-status payment-success';
         statusElement.innerHTML = '<span class="status-indicator"></span> Payment Successful! Redirecting to receipt...';
         
         // Redirect to receipt page after 2 seconds
         setTimeout(() => {
-          window.location.href = '/receipt';
+          // Get token_id from hidden input
+          const tokenId = document.getElementById('token_id').value;
+          
+          // Redirect to receipt page
+          window.location.href = `/payment_success?token_id=${tokenId}&plate_number={{ plate_number }}&bill_amount={{ bill_amount }}`;
         }, 2000);
-      }, 2000);
+      }, 1500);
     }
   </script>
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

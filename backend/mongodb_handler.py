@@ -255,7 +255,7 @@ def vehicle_entry_mongo(plate_number: str, vehicle_type: str, vehicle_size: Opti
         "slot_size": slot_info.get("slot_size", vehicle_size) if slot_info else vehicle_size,
         "hourly_rate": hourly_rate,
         "token_id": token_id,
-        "entry_time": datetime.utcnow(),
+        "entry_time": datetime.now(),
         "exit_time": None,
         "status": "IN",
         "bill_amount": None,
@@ -315,7 +315,7 @@ def vehicle_exit_mongo(plate_number: str) -> Tuple[Optional[str], Optional[float
     
     # Calculate bill with dynamic pricing
     entry_time = record["entry_time"]
-    exit_time = datetime.utcnow()
+    exit_time = datetime.now()
     duration = (exit_time - entry_time).total_seconds() / 3600  # hours
     
     # Get hourly rate from record or default based on size
@@ -366,7 +366,7 @@ def vehicle_forcible_exit_mongo(plate_number: str) -> Tuple[Optional[str], Optio
     
     # Calculate bill
     entry_time = record["entry_time"]
-    exit_time = datetime.utcnow()
+    exit_time = datetime.now()
     duration = (exit_time - entry_time).total_seconds() / 3600  # hours
     
     # Billing rates
@@ -417,7 +417,7 @@ def get_currently_parked_vehicles() -> List[Dict[str, Any]]:
             entry_time = record.get("entry_time")
             duration_hours = 0
             if entry_time:
-                duration_seconds = (datetime.utcnow() - entry_time).total_seconds()
+                duration_seconds = (datetime.now() - entry_time).total_seconds()
                 duration_hours = duration_seconds / 3600
             
             # Get hourly rate information
@@ -454,12 +454,16 @@ def get_currently_parked_vehicles() -> List[Dict[str, Any]]:
 def list_available_slots(vehicle_type: str):
     """List available slots"""
     db = get_db()
+    
+    # Determine the correct slot size for the vehicle type
+    slot_size = determine_vehicle_size(vehicle_type)
+    
     slots = db.slots.find({
-        "vehicle_type": vehicle_type,
+        "slot_size": slot_size,
         "occupied": False
     })
     
-    return [{"slot_number": slot["slot_id"], "slot_type": vehicle_type.upper()} for slot in slots]
+    return [{"slot_number": slot["slot_id"], "slot_type": slot_size.upper()} for slot in slots]
 
 def get_parking_status():
     """Get parking status"""
@@ -471,7 +475,8 @@ def get_parking_status():
             "$group": {
                 "_id": "$vehicle_type",
                 "total": {"$sum": 1},
-                "occupied": {"$sum": {"$cond": [{"$eq": ["$occupied", True]}, 1, 0]}}
+                "occupied": {"$sum": {"$cond": [{"$eq": ["$occupied", True]}, 1, 0]}},
+                "available": {"$sum": {"$cond": [{"$eq": ["$occupied", False]}, 1, 0]}}
             }
         }
     ]
@@ -547,7 +552,7 @@ def ensure_slots_seeded():
             "current_vehicle": None,
             "token_id": None,
             "hourly_rate": 10,
-            "created_at": datetime.utcnow()
+            "created_at": datetime.now()
         })
     
     # Standard slots (Regular Cars, SUVs) - 15 slots
@@ -561,7 +566,7 @@ def ensure_slots_seeded():
             "current_vehicle": None,
             "token_id": None,
             "hourly_rate": 30,
-            "created_at": datetime.utcnow()
+            "created_at": datetime.now()
         })
     
     # Large slots (Trucks, Vans, Large Vehicles) - 5 slots
@@ -575,7 +580,7 @@ def ensure_slots_seeded():
             "current_vehicle": None,
             "token_id": None,
             "hourly_rate": 50,
-            "created_at": datetime.utcnow()
+            "created_at": datetime.now()
         })
     
     if slots:
@@ -647,7 +652,7 @@ def reserve_specific_slot(plate_number: str, vehicle_type: str, slot_number: str
         "vehicle_size": vehicle_size,
         "slot_size": slot_type,
         "token_id": token_id,
-        "entry_time": datetime.utcnow(),
+        "entry_time": datetime.now(),
         "exit_time": None,
         "status": "IN",
         "bill_amount": None,
@@ -690,7 +695,7 @@ def store_vehicle_image(vehicle_image_data: bytes, detection_id: str, plate_numb
         detection_id=detection_id,
         plate_number=plate_number,
         vehicle_type=vehicle_type,
-        timestamp=datetime.utcnow()
+        timestamp=datetime.now()
     )
     
     # Store metadata in collection
@@ -700,7 +705,7 @@ def store_vehicle_image(vehicle_image_data: bytes, detection_id: str, plate_numb
         "detection_id": detection_id,
         "plate_number": plate_number,
         "vehicle_type": vehicle_type,
-        "timestamp": datetime.utcnow(),
+        "timestamp": datetime.now(),
         "filename": f"vehicle_{detection_id}_{plate_number}.jpg"
     })
     
@@ -716,7 +721,7 @@ def store_plate_image(plate_image_data: bytes, detection_id: str, plate_number: 
         filename=f"plate_{detection_id}_{plate_number}.jpg",
         detection_id=detection_id,
         plate_number=plate_number,
-        timestamp=datetime.utcnow()
+        timestamp=datetime.now()
     )
     
     # Store metadata in collection
@@ -725,7 +730,7 @@ def store_plate_image(plate_image_data: bytes, detection_id: str, plate_number: 
         "file_id": file_id,
         "detection_id": detection_id,
         "plate_number": plate_number,
-        "timestamp": datetime.utcnow(),
+        "timestamp": datetime.now(),
         "filename": f"plate_{detection_id}_{plate_number}.jpg"
     })
     
@@ -787,61 +792,76 @@ def get_recent_detections(limit: int = 10) -> List[Dict[str, Any]]:
     
     return result
 
-def record_payment_mongo(token_id: str, transaction_id: str, amount: float, payment_method: str = "UPI") -> bool:
-    """Record payment information in MongoDB"""
-    try:
-        db = get_db()
+def get_recent_activity(limit: int = 20) -> List[Dict[str, Any]]:
+    """Get combined recent activity (entries and exits)"""
+    db = get_db()
+    activity = []
+    
+    # Get recent entries
+    entries = db.parking_records.find().sort("entry_time", -1).limit(limit)
+    for entry in entries:
+        activity.append({
+            "type": "entry",
+            "timestamp": entry["entry_time"],
+            "plate_number": entry["plate_number"],
+            "vehicle_type": entry.get("vehicle_type", "car"),
+            "slot_id": entry["slot_id"],
+            "time_ago": _calculate_time_ago(entry["entry_time"])
+        })
         
-        # Update the parking record with payment information
-        result = db.parking_records.update_one(
-            {"token_id": token_id},
-            {
-                "$set": {
-                    "payment_status": "completed",
-                    "payment_method": payment_method,
-                    "transaction_id": transaction_id,
-                    "payment_amount": amount,
-                    "payment_time": datetime.utcnow()
-                }
+    # Get recent exits
+    exits = db.parking_records.find({"status": "OUT"}).sort("exit_time", -1).limit(limit)
+    for exit_rec in exits:
+        if exit_rec.get("exit_time"):
+            activity.append({
+                "type": "exit",
+                "timestamp": exit_rec["exit_time"],
+                "plate_number": exit_rec["plate_number"],
+                "slot_id": exit_rec["slot_id"],
+                "bill_amount": exit_rec.get("bill_amount", 0),
+                "time_ago": _calculate_time_ago(exit_rec["exit_time"])
+            })
+            
+    # Sort by timestamp descending
+    activity.sort(key=lambda x: x["timestamp"], reverse=True)
+    return activity[:limit]
+
+def _calculate_time_ago(timestamp: datetime) -> str:
+    """Calculate friendly time ago string"""
+    if not timestamp:
+        return ""
+    
+    now = datetime.utcnow()
+    diff = now - timestamp
+    
+    seconds = diff.total_seconds()
+    
+    if seconds < 60:
+        return "Just now"
+    elif seconds < 3600:
+        minutes = int(seconds / 60)
+        return f"{minutes}m ago"
+    elif seconds < 86400:
+        hours = int(seconds / 3600)
+        return f"{hours}h ago"
+    else:
+        days = int(seconds / 86400)
+        return f"{days}d ago"
+
+def mark_payment_as_paid(token_id: str) -> bool:
+    """Mark a parking record as PAID"""
+    db = get_db()
+    
+    # Try updating by token_id
+    result = db.parking_records.update_one(
+        {"token_id": token_id},
+        {
+            "$set": {
+                "payment_status": "PAID",
+                "payment_time": datetime.now()
             }
-        )
-        
-        # Also create a separate payment record
-        payment_record = {
-            "token_id": token_id,
-            "transaction_id": transaction_id,
-            "amount": amount,
-            "payment_method": payment_method,
-            "payment_time": datetime.utcnow(),
-            "status": "completed"
         }
-        
-        db.payments.insert_one(payment_record)
-        
-        return result.modified_count > 0
-    except Exception as e:
-        print(f"Error recording payment in MongoDB: {e}")
-        return False
-def record_payment_mongo(token_id: str, transaction_id: str, amount: float, payment_method: str = "UPI") -> bool:
-    """Record payment in the database"""
-    try:
-        db = get_db()
-        
-        # Update the parking record with payment info
-        result = db.parking_records.update_one(
-            {"token_id": token_id},
-            {
-                "$set": {
-                    "payment_status": "paid",
-                    "payment_method": payment_method,
-                    "payment_transaction_id": transaction_id,
-                    "payment_amount": amount,
-                    "payment_time": datetime.utcnow()
-                }
-            }
-        )
-        
-        return result.modified_count > 0
-    except Exception as e:
-        print(f"Error recording payment: {e}")
-        return False
+    )
+    
+    return result.modified_count > 0
+
