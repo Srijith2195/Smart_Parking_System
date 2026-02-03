@@ -1,253 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <title>Receipt - Smart Parking System</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parking Receipt - SmartPark</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     :root {
       --primary: #2563eb;
-      --primary-light: #dbeafe;
-      --secondary: #059669;
-      --secondary-light: #d1fae5;
-      --danger: #dc2626;
-      --danger-light: #fef2f2;
-      --warning: #d97706;
-      --warning-light: #fffbeb;
       --dark: #1f2937;
       --light: #ffffff;
-      --gray-50: #f9fafb;
       --gray-100: #f3f4f6;
       --gray-200: #e5e7eb;
-      --gray-300: #d1d5db;
       --gray-600: #4b5563;
-      --gray-700: #374151;
-      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
     }
-    
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    
-    body { 
+
+    body {
       font-family: 'Inter', sans-serif;
-      background: var(--gray-50);
+      background: var(--gray-100);
       min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
       color: var(--dark);
-      line-height: 1.5;
     }
-    
-    .container { 
-      max-width: 800px; 
-      margin: 0 auto; 
-      padding: 20px; 
-    }
-    
-    .header { 
-      text-align: center; 
-      margin-bottom: 30px; 
-      padding: 30px;
+
+    .receipt-container {
       background: var(--light);
+      width: 100%;
+      max-width: 400px;
+      padding: 40px;
       border-radius: 16px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--gray-200);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      position: relative;
     }
-    
-    .header h1 { 
-      font-size: 2rem; 
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: var(--dark);
-    }
-    
-    .receipt-card { 
-      background: var(--light);
-      padding: 30px; 
-      border-radius: 12px; 
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-      border: 1px solid var(--gray-200);
-    }
-    
-    .receipt-header {
+
+    .header {
       text-align: center;
-      border-bottom: 2px dashed var(--gray-200);
+      margin-bottom: 30px;
       padding-bottom: 20px;
-      margin-bottom: 20px;
+      border-bottom: 2px dashed var(--gray-200);
     }
-    
-    .receipt-header h2 { 
-      color: var(--secondary);
-      font-size: 1.8rem;
-      margin-bottom: 10px;
+
+    .header h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 8px;
     }
-    
-    .receipt-details {
-      margin: 20px 0;
+
+    .header p {
+      color: var(--gray-600);
+      font-size: 0.9rem;
     }
-    
+
+    .details {
+      margin-bottom: 30px;
+    }
+
     .detail-row {
       display: flex;
       justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--gray-100);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
     }
-    
-    .detail-label {
-      font-weight: 500;
-      color: var(--gray-700);
-    }
-    
-    .detail-value {
+
+    .detail-row span:last-child {
       font-weight: 600;
+      text-align: right;
     }
-    
+
+    .detail-row span:first-child {
+      color: var(--gray-600);
+      flex: 1;
+    }
+
     .total-row {
       display: flex;
       justify-content: space-between;
-      padding: 15px 0;
-      border-top: 2px solid var(--gray-300);
-      border-bottom: 2px solid var(--gray-300);
-      margin: 15px 0;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--gray-200);
       font-size: 1.2rem;
       font-weight: 700;
+      color: var(--primary);
     }
-    
-    .total-label {
-      color: var(--dark);
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 30px;
     }
-    
-    .total-value {
-      color: var(--secondary);
-    }
-    
-    .payment-info {
-      background: var(--secondary-light);
-      border: 1px solid var(--secondary);
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
       border-radius: 8px;
-      padding: 15px;
-      margin: 20px 0;
-      text-align: center;
-    }
-    
-    .payment-info i {
-      color: var(--secondary);
-      font-size: 2rem;
-      margin-bottom: 10px;
-    }
-    
-    .btn { 
-      background: var(--secondary);
-      color: white; 
-      border: none; 
-      padding: 14px 28px; 
-      border-radius: 8px; 
-      cursor: pointer; 
-      font-size: 16px; 
-      font-weight: 600; 
-      transition: all 0.2s ease;
-      display: inline-flex;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: var(--shadow);
-      margin: 10px 5px;
+      transition: all 0.2s;
       text-decoration: none;
+      font-size: 0.9rem;
     }
-    
-    .btn:hover { 
-      background: #047857;
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
-    }
-    
-    .btn-secondary {
+
+    .btn-primary {
       background: var(--primary);
+      color: white;
     }
-    
-    .btn-secondary:hover {
-      background: #1d4ed8;
+
+    .btn-secondary {
+      background: var(--gray-200);
+      color: var(--dark);
     }
-    
-    .print-only {
-      display: none;
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
     }
-    
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.8rem;
+      color: var(--gray-600);
+    }
+
     @media print {
-      .no-print { display: none !important; }
-      .print-only { display: block !important; }
-      body { background: white; }
-      .receipt-card { box-shadow: none; border: none; }
-    }
-    
-    @media (max-width: 768px) {
-      .container { padding: 15px; }
-      .receipt-card { padding: 20px; }
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .receipt-container {
+        box-shadow: none;
+        width: 100%;
+        max-width: none;
+        padding: 0;
+      }
+
+      .actions {
+        display: none;
+      }
+
+      .footer {
+        margin-top: 50px;
+      }
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <div class="receipt-card" id="receipt">
-      <div class="receipt-header">
-        <h2><i class="fas fa-file-invoice"></i> Parking Receipt</h2>
-        <p>Transaction ID: {{ payment_details.token_id }}</p>
-        <p>Date: {{ payment_details.payment_time or payment_details.exit_time }}</p>
-      </div>
 
-      <div class="receipt-details">
-        <div class="detail-row">
-          <span class="detail-label">Plate Number</span>
-          <span class="detail-value">{{ payment_details.plate_number }}</span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Vehicle Type</span>
-          <span class="detail-value">{{ payment_details.vehicle_type.title() }}</span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Entry</span>
-          <span class="detail-value">{{ payment_details.entry_time }}</span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Exit</span>
-          <span class="detail-value">{{ payment_details.exit_time }}</span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Duration</span>
-          <span class="detail-value">{{ payment_details.duration }} minutes</span>
-        </div>
+<body>
+  <div class="receipt-container" id="receipt">
+    <div class="header">
+      <h1><i class="fas fa-parking"></i> SmartPark</h1>
+      <p>Parking Receipt</p>
+    </div>
+
+    <div class="details">
+      <div class="detail-row">
+        <span>Token ID:</span>
+        <span>{{ record.token_id }}</span>
+      </div>
+      <div class="detail-row">
+        <span>Vehicle:</span>
+        <span>{{ record.plate_number }}</span>
+      </div>
+      <div class="detail-row">
+        <span>Type:</span>
+        <span>{{ record.vehicle_type }}</span>
+      </div>
+      <div class="detail-row">
+        <span>Entry Time:</span>
+        <span>{{ record.entry_time }}</span>
+      </div>
+      <div class="detail-row">
+        <span>Exit Time:</span>
+        <span>{{ record.exit_time }}</span>
+      </div>
+      <div class="detail-row">
+        <span>Duration:</span>
+        <span>{{ "%.2f"|format(record.duration_hours or 0) }} hrs</span>
       </div>
 
       <div class="total-row">
-        <span class="total-label">Total Amount</span>
-        <span class="total-value">₹{{ "%.2f"|format(payment_details.amount) }}</span>
+        <span>Total Paid:</span>
+        <span>₹{{ "%.2f"|format(record.bill_amount or 0) }}</span>
       </div>
+    </div>
 
-      <div class="payment-info">
-        <i class="fas fa-check-circle"></i>
-        <h3>Payment Successful</h3>
-        <p>Method: UPI</p>
-      </div>
+    <div class="footer">
+      <p>Thank you for using SmartPark!</p>
+      <p>Support: +91 80722 91071</p>
+      <p>{{ now }}</p>
+    </div>
 
-      <div class="no-print" style="text-align:center; margin-top:20px;">
-        <button class="btn" onclick="window.print()">
-          <i class="fas fa-print"></i> Print / Save as PDF
-        </button>
-        <a href="{{ url_for('download_receipt') }}" class="btn btn-secondary">
-          <i class="fas fa-download"></i> Download Receipt
-        </a>
-        <a href="/" class="btn btn-secondary">
-          <i class="fas fa-home"></i> Home
-        </a>
-      </div>
+    <div class="actions">
+      <button onclick="window.print()" class="btn btn-secondary">
+        <i class="fas fa-print"></i> Print
+      </button>
+      <button onclick="downloadPDF()" class="btn btn-primary">
+        <i class="fas fa-download"></i> Download
+      </button>
+      <a href="/" class="btn btn-secondary">
+        <i class="fas fa-home"></i> Home
+      </a>
     </div>
   </div>
 
   <script>
-    // Optional: auto-open print dialog
-    // window.onload = () => window.print();
+    function downloadPDF() {
+      const element = document.getElementById('receipt');
+      const opt = {
+        margin: 10,
+        filename: 'SmartPark_Receipt_{{ record.token_id }}.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      // Clone the element to remove actions for PDF
+      const clone = element.cloneNode(true);
+      clone.querySelector('.actions').remove();
+
+      html2pdf().set(opt).from(clone).save();
+    }
   </script>
 </body>
+
 </html>
